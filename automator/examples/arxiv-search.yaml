@@ -1,0 +1,30 @@
+kind: process
+version: '1'
+metadata:
+  name: timeout
+  createdAt: '2025-11-03T02:42:03Z'
+  risk: low
+  principal:
+    id: system:planner
+    permissions:
+    - write:fs
+  termination:
+    maxNodes: 5
+    maxRuntimeMs: 10000
+    warnAtPct: 80
+nodes:
+- id: produce
+  actionRef: plugin.core.echo
+  schemaVersion: v1
+  input:
+    message: '[timeout]'
+- id: write
+  actionRef: plugin.files.write
+  schemaVersion: v1
+  dependsOn:
+  - produce
+  input:
+    path: /home/kingjames/agents/automator/examples/planner_output.txt
+    content:
+      $ref: $.nodes.produce.output.message
+    overwrite: true
