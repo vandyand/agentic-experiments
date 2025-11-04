@@ -13,18 +13,29 @@ metadata:
     maxRuntimeMs: 10000
     warnAtPct: 80
 nodes:
+- id: fetch
+  actionRef: plugin.http.get
+  schemaVersion: v1
+  input:
+    url: https://export.arxiv.org/api/query
+    params:
+      search_query: all
+      start: 0
+      max_results: 10
 - id: produce
   actionRef: plugin.core.echo
   schemaVersion: v1
+  dependsOn:
+  - fetch
   input:
-    message: '[timeout]'
+    message: $ref: $.nodes.fetch.output.body
 - id: write
   actionRef: plugin.files.write
   schemaVersion: v1
   dependsOn:
   - produce
   input:
-    path: /home/kingjames/agents/automator/examples/planner_output.txt
+    path: /home/kingjames/agents/automator/examples/arxiv_results.json
     content:
       $ref: $.nodes.produce.output.message
     overwrite: true

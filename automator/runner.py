@@ -343,6 +343,66 @@ def exec_node(node: Dict[str, Any], reg: Dict[str, Dict[str, Any]], context: Dic
             except Exception as e:
                 # Network errors -> retryable
                 raise RetryableError(str(e))
+        elif node['actionRef'] == 'plugin.http.get':
+            # HTTP GET with requests if available, else urllib
+            timeout_sec = max(1, int((node.get('timeoutMs') or 10000) / 1000))
+            url = resolved_input['url']
+            params = resolved_input.get('params') or {}
+            headers = resolved_input.get('headers') or {}
+            if dry_run:
+                # Synthesize outputs tailored to common endpoints for reliable $ref downstream
+                if isinstance(url, str) and 'arxiv.org' in url:
+                    return {
+                        "status": 200,
+                        "body": {
+                            "title": "Sample Article",
+                            "authors": ["Author1", "Author2"],
+                            "published": "2025-11-01T00:00:00Z"
+                        }
+                    }
+                # Default generic sample for other APIs
+                return {"status": 200, "body": [{"number": 1, "title": "Sample issue title", "created_at": "2025-11-01T00:00:00Z"}]}
+            try:
+                try:
+                    import requests  # type: ignore
+                    resp = requests.get(url, params=params, headers=headers, timeout=timeout_sec)
+                    status = resp.status_code
+                    if status >= 500 or status == 429:
+                        raise RetryableError(f"HTTP {status}")
+                    if status >= 400:
+                        raise PermanentError(f"HTTP {status}")
+                    try:
+                        body = resp.json()
+                    except Exception:
+                        raise PermanentError("Response is not JSON")
+                except ImportError:
+                    from urllib.parse import urlencode
+                    from urllib.request import Request, urlopen
+                    full_url = url
+                    if params:
+                        qs = urlencode(params)
+                        sep = '&' if ('?' in url) else '?'
+                        full_url = f"{url}{sep}{qs}"
+                    req = Request(full_url, headers=headers, method='GET')
+                    with urlopen(req, timeout=timeout_sec) as r:  # nosec - controlled URL for PoC
+                        status = getattr(r, 'status', 200)
+                        if status >= 500 or status == 429:
+                            raise RetryableError(f"HTTP {status}")
+                        if status >= 400:
+                            raise PermanentError(f"HTTP {status}")
+                        data = r.read()
+                        try:
+                            body = json.loads(data)
+                        except Exception:
+                            raise PermanentError("Response is not JSON")
+                return {"status": status, "body": body}
+            except RetryableError:
+                raise
+            except PermanentError:
+                raise
+            except Exception as e:
+                # Network errors -> retryable
+                raise RetryableError(str(e))
         elif node['actionRef'] == 'plugin.transform.jq':
             # Apply jq expression to input data using system jq
             expr = resolved_input['expression']

@@ -29,3 +29,27 @@
     }
   }
 }
+{
+  "name": "plugin.http.get",
+  "versions": {
+    "v1": {
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {"type": "string"},
+          "params": {"type": "object"},
+          "headers": {"type": "object"}
+        },
+        "required": ["url"]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {"type": "integer"},
+          "body": {"type": "object"}
+        },
+        "required": ["status", "body"]
+      }
+    }
+  }
+}
