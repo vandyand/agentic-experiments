@@ -22,13 +22,15 @@ nodes:
       search_query: all
       start: 0
       max_results: 10
+    headers:
+      Accept: application/atom+xml
 - id: produce
   actionRef: plugin.core.echo
   schemaVersion: v1
   dependsOn:
   - fetch
   input:
-    message: $ref: $.nodes.fetch.output.body
+    message: $ref: $.nodes.fetch.output.body.title
 - id: write
   actionRef: plugin.files.write
   schemaVersion: v1
