@@ -1,0 +1,43 @@
+{
+  "type": "object",
+  "title": "SklearnFetchDocOutput",
+  "description": "Resolved documentation for a sklearn estimator or transformer.",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Short class name (e.g. 'RandomForestClassifier')."
+    },
+    "module": {
+      "type": "string",
+      "description": "Module path where the class is defined (e.g. 'sklearn.ensemble')."
+    },
+    "qualified_name": {
+      "type": "string",
+      "description": "Fully-qualified name (e.g. 'sklearn.ensemble.RandomForestClassifier')."
+    },
+    "kind": {
+      "type": "string",
+      "description": "Rough role classification, such as 'estimator', 'transformer', or 'unknown'."
+    },
+    "signature": {
+      "type": "string",
+      "description": "Constructor signature string for the class, when available."
+    },
+    "docstring": {
+      "type": "string",
+      "description": "Primary documentation text (class docstring)."
+    }
+  },
+  "required": [
+    "name",
+    "module",
+    "qualified_name",
+    "kind",
+    "signature",
+    "docstring"
+  ],
+  "additionalProperties": false,
+  "name": "SklearnFetchDocOutput",
+  "strict": true
+}
+

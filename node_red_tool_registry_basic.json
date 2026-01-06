@@ -1,0 +1,29 @@
+{
+  "tools": [
+    {
+      "id": "send_invoice_email_flow",
+      "type": "http",
+      "name": "Send Invoice Email Flow",
+      "category": "billing/email",
+      "description": "Node-RED flow that sends invoice emails to customers using an HTTP-invoked endpoint.",
+      "config": {}
+    },
+    {
+      "id": "payment_reminder_flow",
+      "type": "http",
+      "name": "Payment Reminder Email Flow",
+      "category": "billing/email",
+      "description": "Node-RED flow that sends polite payment reminder emails for overdue invoices.",
+      "config": {}
+    },
+    {
+      "id": "generic_http_request",
+      "type": "http request",
+      "name": "Generic HTTP Request",
+      "category": "network/http",
+      "description": "Low-level HTTP request node for calling external APIs.",
+      "config": {}
+    }
+  ]
+}
+

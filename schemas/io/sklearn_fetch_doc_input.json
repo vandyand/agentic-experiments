@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "title": "SklearnFetchDocInput",
+  "description": "Input for fetching sklearn estimator/transformer documentation.",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Short sklearn estimator/transformer name (e.g. 'RandomForestClassifier').",
+      "minLength": 1
+    },
+    "qualified_name": {
+      "type": "string",
+      "description": "Optional fully-qualified name (e.g. 'sklearn.ensemble.RandomForestClassifier')."
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "additionalProperties": false,
+  "name": "SklearnFetchDocInput",
+  "strict": true
+}
+

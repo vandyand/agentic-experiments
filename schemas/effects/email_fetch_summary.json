@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "properties": {
+    "total_matched": {
+      "type": "integer"
+    },
+    "fetched_count": {
+      "type": "integer"
+    },
+    "first_subject": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "fetched_count",
+    "first_subject",
+    "total_matched"
+  ],
+  "additionalProperties": false,
+  "name": "generated_schema",
+  "strict": true
+}

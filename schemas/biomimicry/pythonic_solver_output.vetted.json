@@ -1,0 +1,43 @@
+{
+  "type": "object",
+  "title": "PythonicSolverOutput",
+  "description": "LLM-generated Python solver function metadata.",
+  "additionalProperties": false,
+  "properties": {
+    "function_name": {
+      "type": "string",
+      "description": "Name of the solver function (e.g., 'solve').",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+    },
+    "function_code": {
+      "type": "string",
+      "description": "Complete Python function definition implementing the solver."
+    },
+    "explanation": {
+      "type": "string",
+      "description": "Natural language explanation of the algorithm and key edge cases."
+    },
+    "complexity_estimate": {
+      "type": "string",
+      "description": "Big-O complexity estimate of the algorithm.",
+      "enum": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)",
+        "O(n^2)",
+        "O(n^3)",
+        "O(2^n)",
+        "O(n!)"
+      ]
+    }
+  },
+  "required": [
+    "complexity_estimate",
+    "explanation",
+    "function_code",
+    "function_name"
+  ],
+  "name": "PythonicSolverOutput",
+  "strict": true
+}

@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "https://example.com/schemas/capability-spec.json",
+  "title": "CapabilitySpec",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "capability_id",
+    "description",
+    "effect_schemas",
+    "implementation",
+    "input_schema",
+    "name",
+    "output_schema",
+    "tags"
+  ],
+  "properties": {
+    "capability_id": {
+      "type": "string",
+      "description": "Slug-style unique identifier for the capability.",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "name": {
+      "type": "string",
+      "description": "Short human-readable name for the capability.",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "description": {
+      "type": "string",
+      "description": "Detailed description of what the capability does.",
+      "minLength": 1
+    },
+    "tags": {
+      "type": "array",
+      "description": "Categorization tags for the capability.",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "input_schema": {
+      "description": "Schema describing the input to the capability. Either an inline JSON Schema or a reference to an external schema.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "$schema_ref": {
+          "type": "string",
+          "description": "URI to an external JSON Schema if this is a reference instead of an inline schema."
+        }
+      }
+    },
+    "output_schema": {
+      "description": "Schema describing the output from the capability. Either an inline JSON Schema or a reference to an external schema.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "$schema_ref": {
+          "type": "string",
+          "description": "URI to an external JSON Schema if this is a reference instead of an inline schema."
+        }
+      }
+    },
+    "effect_schemas": {
+      "type": "array",
+      "description": "Specifications of side effects or downstream impacts of invoking the capability.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "summary_schema"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "description": "Type or category of effect (e.g., 'db-write', 'notification', etc.).",
+            "minLength": 1
+          },
+          "summary_schema": {
+            "description": "Schema summarizing the effect. Either inline JSON Schema or an external schema reference.",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "$schema_ref": {
+                "type": "string",
+                "description": "URI to an external JSON Schema if this is a reference instead of an inline schema."
+              }
+            }
+          }
+        }
+      }
+    },
+    "implementation": {
+      "type": "object",
+      "description": "Implementation binding that describes how this capability is realized in an autonomous system.",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "description": "The implementation mechanism used to realize the capability.",
+          "enum": [
+            "node_red",
+            "docker",
+            "http_api",
+            "python_function",
+            "other"
+          ]
+        }
+      }
+    }
+  },
+  "name": "CapabilitySpec",
+  "strict": true
+}

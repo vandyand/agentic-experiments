@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "title": "SchemaonAssessComplexityOutput",
+  "additionalProperties": false,
+  "properties": {
+    "complexity_score": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "Integer rating of code complexity from 1 (simple) to 5 (very complex)."
+    },
+    "reasoning": {
+      "type": "string",
+      "description": "Short explanation of why this complexity score was chosen."
+    }
+  },
+  "required": [
+    "complexity_score",
+    "reasoning"
+  ]
+}
+

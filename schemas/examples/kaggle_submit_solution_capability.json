@@ -1,0 +1,27 @@
+{
+  "capability_id": "kaggle-submit-solution",
+  "name": "Submit Kaggle Solution",
+  "description": "Submits a prepared submission CSV to a Kaggle competition using the Kaggle CLI and returns a summary of the attempt.",
+  "tags": [
+    "kaggle",
+    "submission"
+  ],
+  "input_schema": {
+    "$schema_ref": "schemas/io/kaggle_submit_solution_input.json"
+  },
+  "output_schema": {
+    "$schema_ref": "schemas/io/kaggle_submit_solution_output.json"
+  },
+  "effect_schemas": [
+    {
+      "kind": "kaggle.submit",
+      "summary_schema": {
+        "$schema_ref": "schemas/effects/kaggle_submit_effect_summary.json"
+      }
+    }
+  ],
+  "implementation": {
+    "kind": "python_function"
+  }
+}
+

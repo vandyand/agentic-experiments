@@ -1,0 +1,28 @@
+{
+  "capability_id": "kaggle-fetch-leaderboard",
+  "name": "Fetch Kaggle Leaderboard / Submissions",
+  "description": "Fetches recent submissions for the current account on a Kaggle competition using the Kaggle CLI and returns a structured summary.",
+  "tags": [
+    "kaggle",
+    "leaderboard",
+    "submissions"
+  ],
+  "input_schema": {
+    "$schema_ref": "schemas/io/kaggle_fetch_leaderboard_input.json"
+  },
+  "output_schema": {
+    "$schema_ref": "schemas/io/kaggle_fetch_leaderboard_output.json"
+  },
+  "effect_schemas": [
+    {
+      "kind": "kaggle.leaderboard",
+      "summary_schema": {
+        "$schema_ref": "schemas/effects/kaggle_leaderboard_effect_summary.json"
+      }
+    }
+  ],
+  "implementation": {
+    "kind": "python_function"
+  }
+}
+

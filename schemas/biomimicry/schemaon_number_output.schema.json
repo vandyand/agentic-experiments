@@ -1,0 +1,20 @@
+{
+  "type": "object",
+  "title": "SchemaonNumberOutput",
+  "additionalProperties": false,
+  "properties": {
+    "next_int": {
+      "type": "integer",
+      "description": "The predicted next integer in the input sequence."
+    },
+    "reasoning": {
+      "type": "string",
+      "description": "A brief explanation of the pattern and how the prediction was derived."
+    }
+  },
+  "required": [
+    "next_int",
+    "reasoning"
+  ]
+}
+

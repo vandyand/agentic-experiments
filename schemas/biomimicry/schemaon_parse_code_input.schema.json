@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "title": "SchemaonParseCodeInput",
+  "additionalProperties": false,
+  "properties": {
+    "code_snippet": {
+      "type": "string",
+      "description": "The source code snippet to analyze."
+    },
+    "language": {
+      "type": "string",
+      "enum": ["python", "js", "go"],
+      "description": "Programming language of the code snippet."
+    }
+  },
+  "required": [
+    "code_snippet",
+    "language"
+  ]
+}
+

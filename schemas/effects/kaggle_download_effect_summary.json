@@ -1,0 +1,41 @@
+{
+  "type": "object",
+  "title": "KaggleDownloadEffectSummary",
+  "description": "Effect summary for a Kaggle competition data download.",
+  "additionalProperties": false,
+  "properties": {
+    "competition_id": {
+      "type": "string",
+      "description": "Kaggle competition slug for which data was downloaded."
+    },
+    "download_dir": {
+      "type": "string",
+      "description": "Directory where files were written."
+    },
+    "file_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of files present in the download directory after the operation."
+    },
+    "bytes_downloaded": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Total bytes across all files in the download directory after the operation."
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the download operation finished."
+    }
+  },
+  "required": [
+    "competition_id",
+    "download_dir",
+    "file_count",
+    "bytes_downloaded",
+    "completed_at"
+  ],
+  "name": "KaggleDownloadEffectSummary",
+  "strict": true
+}
+

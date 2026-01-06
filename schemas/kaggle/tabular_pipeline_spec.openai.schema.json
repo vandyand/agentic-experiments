@@ -1,0 +1,79 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "KaggleTabularPipelineSpecOpenAI",
+  "type": "object",
+  "description": "Simplified KaggleTabularPipelineSpec used only for OpenAI response_format JSON hydration.",
+  "additionalProperties": false,
+  "required": [
+    "competition_id",
+    "target_column",
+    "metric",
+    "steps"
+  ],
+  "properties": {
+    "competition_id": {
+      "type": "string"
+    },
+    "target_column": {
+      "type": "string"
+    },
+    "metric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "higher_is_better"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "higher_is_better": {
+          "type": "boolean"
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/PipelineStep"
+      }
+    }
+  },
+  "definitions": {
+    "PipelineStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "type",
+        "estimator"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "imputer",
+            "scaler",
+            "encoder",
+            "model"
+          ]
+        },
+        "estimator": {
+          "type": "string",
+          "enum": [
+            "DictVectorizer",
+            "StandardScaler",
+            "LogisticRegression",
+            "RandomForestClassifier",
+            "RandomForestRegressor"
+          ]
+        }
+      }
+    }
+  }
+}
+

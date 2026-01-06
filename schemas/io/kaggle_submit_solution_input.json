@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "title": "KaggleSubmitSolutionInput",
+  "description": "Input for submitting a Kaggle competition solution using the Kaggle CLI.",
+  "properties": {
+    "competition_id": {
+      "type": "string",
+      "description": "Kaggle competition slug (e.g. 'titanic').",
+      "minLength": 1
+    },
+    "submission_path": {
+      "type": "string",
+      "description": "Path to the submission CSV file to upload."
+    },
+    "message": {
+      "type": "string",
+      "description": "Submission description message shown in Kaggle (e.g. 'baseline v1')."
+    }
+  },
+  "required": [
+    "competition_id",
+    "submission_path"
+  ],
+  "additionalProperties": false,
+  "name": "KaggleSubmitSolutionInput",
+  "strict": true
+}
+

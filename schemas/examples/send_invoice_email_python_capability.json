@@ -1,0 +1,23 @@
+{
+  "capability_id": "send-invoice-email-python",
+  "name": "Send Invoice Email (Python Mock)",
+  "description": "Mock implementation of sending an invoice email using a local Python function instead of an external email provider.",
+  "tags": ["billing", "email"],
+  "input_schema": {
+    "$schema_ref": "schemas/io/send_invoice_email_input.json"
+  },
+  "output_schema": {
+    "$schema_ref": "schemas/io/send_invoice_email_output.json"
+  },
+  "effect_schemas": [
+    {
+      "kind": "email.send",
+      "summary_schema": {
+        "$schema_ref": "schemas/effects/email_send_effect_summary.json"
+      }
+    }
+  ],
+  "implementation": {
+    "kind": "python_function"
+  }
+}

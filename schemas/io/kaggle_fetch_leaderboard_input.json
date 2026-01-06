@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "title": "KaggleFetchLeaderboardInput",
+  "description": "Input for fetching recent submissions / leaderboard summary for a Kaggle competition.",
+  "properties": {
+    "competition_id": {
+      "type": "string",
+      "description": "Kaggle competition slug (e.g. 'titanic').",
+      "minLength": 1
+    },
+    "max_submissions": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Optional maximum number of recent submissions to return."
+    }
+  },
+  "required": [
+    "competition_id"
+  ],
+  "additionalProperties": false,
+  "name": "KaggleFetchLeaderboardInput",
+  "strict": true
+}
+

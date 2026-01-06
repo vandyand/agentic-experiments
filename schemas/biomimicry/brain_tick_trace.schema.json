@@ -1,0 +1,42 @@
+{
+  "type": "object",
+  "properties": {
+    "tick": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "task_type": {
+      "type": "string"
+    },
+    "winner_column_id": {
+      "type": "string"
+    },
+    "global_broadcast": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "columns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    "winner": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "tick",
+    "task_type",
+    "winner_column_id",
+    "global_broadcast",
+    "columns",
+    "winner"
+  ],
+  "additionalProperties": false
+}

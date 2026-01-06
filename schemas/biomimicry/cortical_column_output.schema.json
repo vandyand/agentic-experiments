@@ -1,0 +1,54 @@
+{
+  "title": "CorticalColumnOutput",
+  "type": "object",
+  "properties": {
+    "prediction": {
+      "type": "string"
+    },
+    "prediction_error": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "action_vote": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string"
+        },
+        "tool_name": {
+          "type": "string"
+        },
+        "arguments": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kind",
+        "tool_name",
+        "arguments"
+      ],
+      "additionalProperties": false
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "aux": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "prediction",
+    "prediction_error",
+    "action_vote",
+    "confidence",
+    "aux"
+  ],
+  "additionalProperties": false
+}

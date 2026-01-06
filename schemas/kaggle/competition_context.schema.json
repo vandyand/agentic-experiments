@@ -1,0 +1,272 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "KaggleCompetitionContext",
+  "type": "object",
+  "description": "Schema describing the context for a single Kaggle competition.",
+  "additionalProperties": false,
+  "required": [
+    "competition_id",
+    "title",
+    "description",
+    "category",
+    "reward",
+    "deadline",
+    "is_active",
+    "evaluation_metric",
+    "data_schema",
+    "submission_format",
+    "constraints"
+  ],
+  "properties": {
+    "competition_id": {
+      "type": "string",
+      "description": "Short Kaggle competition slug identifier (e.g. 'titanic')."
+    },
+    "title": {
+      "type": "string",
+      "description": "Human-readable name of the Kaggle competition."
+    },
+    "description": {
+      "type": "string",
+      "description": "Longer textual description of the competition and its objective."
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "tabular",
+        "image",
+        "nlp",
+        "time_series",
+        "recommendation",
+        "other"
+      ],
+      "description": "High-level data or problem domain category of the competition."
+    },
+    "reward": {
+      "type": "string",
+      "description": "Textual description of the prize or reward for the competition."
+    },
+    "deadline": {
+      "description": "Competition end deadline in RFC 3339 'date-time' format, or null if unknown.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "is_active": {
+      "type": "boolean",
+      "description": "Indicates whether the competition is currently active."
+    },
+    "evaluation_metric": {
+      "type": "object",
+      "description": "Details about the evaluation metric used for the competition leaderboard.",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "higher_is_better"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Short name or identifier for the evaluation metric (e.g. 'rmse', 'log_loss', 'auc', 'accuracy', 'custom')."
+        },
+        "higher_is_better": {
+          "type": "boolean",
+          "description": "Indicates whether higher metric values correspond to better performance."
+        },
+        "details": {
+          "type": "string",
+          "description": "Optional detailed notes, description, or links explaining the evaluation metric."
+        }
+      }
+    },
+    "data_schema": {
+      "type": "object",
+      "description": "Summary of the structure of train, test, and sample submission files.",
+      "additionalProperties": false,
+      "required": [
+        "train_files",
+        "test_files",
+        "sample_submission_files"
+      ],
+      "properties": {
+        "train_files": {
+          "type": "array",
+          "description": "List of file summaries describing training data files.",
+          "items": {
+            "$ref": "#/definitions/FileSummary"
+          }
+        },
+        "test_files": {
+          "type": "array",
+          "description": "List of file summaries describing test data files.",
+          "items": {
+            "$ref": "#/definitions/FileSummary"
+          }
+        },
+        "sample_submission_files": {
+          "type": "array",
+          "description": "List of file summaries for provided sample submission files.",
+          "items": {
+            "$ref": "#/definitions/FileSummary"
+          }
+        }
+      }
+    },
+    "submission_format": {
+      "type": "object",
+      "description": "Specification of the required submission file format.",
+      "additionalProperties": false,
+      "required": [
+        "required_columns",
+        "column_types",
+        "expected_row_count"
+      ],
+      "properties": {
+        "required_columns": {
+          "type": "array",
+          "description": "Ordered list of required submission column names (non-empty strings).",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "column_types": {
+          "type": "object",
+          "description": "Mapping from submission column name to string data type label.",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "expected_row_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Expected number of rows in the submission file (0 if unknown)."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional additional notes or clarifications about the submission format."
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "description": "Constraints and rules related to submissions and resources.",
+      "additionalProperties": false,
+      "properties": {
+        "submissions_per_day": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Maximum number of submissions allowed per day per team or participant."
+        },
+        "max_total_submissions": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Maximum total number of submissions allowed over the entire competition."
+        },
+        "compute_budget_seconds": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Approximate compute budget per submission, in seconds, if applicable."
+        },
+        "allowed_external_data": {
+          "type": "string",
+          "enum": [
+            "none",
+            "limited",
+            "unrestricted",
+            "unknown"
+          ],
+          "description": "Level of allowance for external data usage in the competition."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional free-form notes about rules, constraints, or special conditions."
+        }
+      }
+    }
+  },
+  "definitions": {
+    "FileSummary": {
+      "type": "object",
+      "description": "Summary information for a single competition data file.",
+      "additionalProperties": false,
+      "required": [
+        "filename",
+        "size_bytes",
+        "n_rows",
+        "n_columns",
+        "column_summaries"
+      ],
+      "properties": {
+        "filename": {
+          "type": "string",
+          "description": "Name of the file, including extension, as provided in the competition data."
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Size of the file in bytes (non-negative)."
+        },
+        "n_rows": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of data rows in the file (non-negative; may be an estimate)."
+        },
+        "n_columns": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of data columns in the file (non-negative)."
+        },
+        "column_summaries": {
+          "type": "array",
+          "description": "List of summaries for each column contained in the file.",
+          "items": {
+            "$ref": "#/definitions/ColumnSummary"
+          }
+        }
+      }
+    },
+    "ColumnSummary": {
+      "type": "object",
+      "description": "Summary statistics and metadata for a single column in a data file.",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "dtype",
+        "non_null_fraction"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Column name as it appears in the dataset."
+        },
+        "dtype": {
+          "type": "string",
+          "enum": [
+            "int",
+            "float",
+            "bool",
+            "string",
+            "datetime",
+            "categorical",
+            "other"
+          ],
+          "description": "Data type classification of the column."
+        },
+        "non_null_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Fraction of non-null (non-missing) entries in the column, between 0 and 1 inclusive."
+        },
+        "unique_values_estimate": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Optional estimated count of distinct values in the column (non-negative)."
+        }
+      }
+    }
+  }
+}

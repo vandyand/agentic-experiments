@@ -1,0 +1,24 @@
+{
+  "capability_id": "get-unread-emails-python",
+  "name": "Get Unread Emails (Python)",
+  "description": "Fetches a list of unread emails via the PragmagEn email HTTP service and returns a summarized list of messages.",
+  "tags": ["email", "inbox", "unread"],
+  "input_schema": {
+    "$schema_ref": "schemas/io/get_unread_emails_input.json"
+  },
+  "output_schema": {
+    "$schema_ref": "schemas/io/get_unread_emails_output.json"
+  },
+  "effect_schemas": [
+    {
+      "kind": "email.fetch_unread",
+      "summary_schema": {
+        "$schema_ref": "schemas/effects/email_unread_fetch_summary.json"
+      }
+    }
+  ],
+  "implementation": {
+    "kind": "python_function"
+  }
+}
+

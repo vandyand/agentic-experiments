@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/EmailLeadClassification.json",
+  "title": "EmailLeadClassification",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "is_offer_like": {
+      "type": "boolean",
+      "description": "True if the email content suggests a potential customer, partnership, trial, billing workflow opportunity, or other business lead; false otherwise."
+    },
+    "lead_type": {
+      "type": "string",
+      "enum": [
+        "offer",
+        "billing",
+        "support",
+        "newsletter",
+        "spam",
+        "other"
+      ],
+      "description": "The primary classification of the email."
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "A score between 0.0 and 1.0 representing confidence in is_offer_like."
+    },
+    "reason": {
+      "type": "string",
+      "description": "A short natural-language explanation of the classification decision."
+    }
+  },
+  "required": [
+    "is_offer_like",
+    "lead_type",
+    "confidence",
+    "reason"
+  ]
+}

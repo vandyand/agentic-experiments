@@ -1,0 +1,28 @@
+{
+  "capability_id": "kaggle-fetch-competition-metadata",
+  "name": "Fetch Kaggle Competition Metadata",
+  "description": "Fetches basic metadata and inferred file layout for a Kaggle competition and returns a KaggleCompetitionContext object.",
+  "tags": [
+    "kaggle",
+    "metadata",
+    "data-discovery"
+  ],
+  "input_schema": {
+    "$schema_ref": "schemas/io/kaggle_fetch_competition_input.json"
+  },
+  "output_schema": {
+    "$schema_ref": "schemas/kaggle/competition_context.schema.json"
+  },
+  "effect_schemas": [
+    {
+      "kind": "kaggle.metadata",
+      "summary_schema": {
+        "$schema_ref": "schemas/effects/kaggle_metadata_effect_summary.json"
+      }
+    }
+  ],
+  "implementation": {
+    "kind": "python_function"
+  }
+}
+

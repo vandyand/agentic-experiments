@@ -1,0 +1,20 @@
+{
+  "type": "object",
+  "title": "SchemaonProposeRefactorOutput",
+  "additionalProperties": false,
+  "properties": {
+    "should_refactor": {
+      "type": "boolean",
+      "description": "True if a refactor is recommended based on the complexity and reasoning."
+    },
+    "strategy": {
+      "type": "string",
+      "description": "If refactoring is recommended, a brief suggested refactoring strategy; otherwise may be an empty string."
+    }
+  },
+  "required": [
+    "should_refactor",
+    "strategy"
+  ]
+}
+

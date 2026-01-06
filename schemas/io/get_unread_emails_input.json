@@ -1,0 +1,18 @@
+{
+  "type": "object",
+  "properties": {
+    "maxResults": {
+      "type": "integer"
+    },
+    "pageToken": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "maxResults",
+    "pageToken"
+  ],
+  "name": "generated_schema",
+  "strict": true
+}

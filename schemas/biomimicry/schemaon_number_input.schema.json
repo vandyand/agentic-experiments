@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "title": "SchemaonNumberInput",
+  "additionalProperties": false,
+  "properties": {
+    "sequence": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "minItems": 1,
+      "description": "A finite sequence of integers; the Schemaon predicts the next integer."
+    },
+    "instruction": {
+      "type": "string",
+      "description": "Natural language instruction describing what to do with the sequence."
+    }
+  },
+  "required": [
+    "sequence",
+    "instruction"
+  ]
+}
+

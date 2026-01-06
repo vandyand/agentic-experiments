@@ -1,0 +1,65 @@
+{
+  "type": "object",
+  "properties": {
+    "tools": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$",
+            "maxLength": 50
+          },
+          "summary": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "data_acquisition",
+              "data_processing",
+              "automation",
+              "communication",
+              "analytics",
+              "integration",
+              "other"
+            ]
+          },
+          "complexity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "must_have": {
+            "type": "boolean"
+          },
+          "dependencies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "summary",
+          "category",
+          "complexity",
+          "must_have",
+          "dependencies"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "tools"
+  ],
+  "additionalProperties": false,
+  "name": "generated_schema",
+  "strict": true
+}

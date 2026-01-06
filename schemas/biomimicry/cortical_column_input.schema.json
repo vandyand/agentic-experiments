@@ -1,0 +1,54 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "unit_id": {
+      "type": "string"
+    },
+    "sensory_input": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "global_broadcast": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tick": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "task_type": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "tick",
+        "task_type"
+      ]
+    }
+  },
+  "required": [
+    "unit_id",
+    "sensory_input",
+    "global_broadcast",
+    "meta"
+  ]
+}

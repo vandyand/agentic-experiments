@@ -1,0 +1,29 @@
+{
+  "type": "object",
+  "title": "SklearnDocEffectSummary",
+  "description": "Summary of a sklearn documentation lookup operation.",
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Short class name that was looked up."
+    },
+    "qualified_name": {
+      "type": "string",
+      "description": "Fully-qualified class name."
+    },
+    "fetched_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the documentation was fetched."
+    }
+  },
+  "required": [
+    "name",
+    "qualified_name",
+    "fetched_at"
+  ],
+  "name": "SklearnDocEffectSummary",
+  "strict": true
+}
+

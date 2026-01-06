@@ -1,0 +1,20 @@
+{
+  "type": "object",
+  "title": "PromptEvolutionResult",
+  "additionalProperties": false,
+  "required": [
+    "new_prompt",
+    "rationale"
+  ],
+  "properties": {
+    "new_prompt": {
+      "type": "string",
+      "minLength": 1,
+      "description": "A mutated or recombined biomimetic CorticalColumn system prompt that remains non-empty."
+    },
+    "rationale": {
+      "type": "string",
+      "description": "1-3 sentences explaining how and why the prompt was changed."
+    }
+  }
+}

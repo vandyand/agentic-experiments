@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MattTrajectory",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "description": "Opaque identifier for the project or initiative."
+    },
+    "original_goal": {
+      "type": "string",
+      "description": "The raw, high-level objective as provided by the user or upstream system."
+    },
+    "refined_goal": {
+      "type": "string",
+      "description": "A sharper, more operational restatement of the original_goal."
+    },
+    "maptst_goal": {
+      "type": "string",
+      "description": "The specific goal string that should be handed to MAPTST."
+    },
+    "lanes": {
+      "type": "array",
+      "description": "Named workstreams that MAPTST should use when building the plan schedule.",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "horizon": {
+      "type": "string",
+      "description": "Planning horizon implied by this trajectory.",
+      "enum": [
+        "short",
+        "medium",
+        "long"
+      ]
+    },
+    "risk_profile": {
+      "type": "string",
+      "description": "Risk posture to assume when designing the MAPTST plan.",
+      "enum": [
+        "conservative",
+        "balanced",
+        "aggressive"
+      ]
+    },
+    "phases": {
+      "type": "array",
+      "description": "High-level phases that trace the trajectory from idea to outcome.",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "description",
+          "target_outcome"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Short, stable identifier for the phase."
+          },
+          "title": {
+            "type": "string",
+            "description": "Human-readable name for the phase."
+          },
+          "description": {
+            "type": "string",
+            "description": "Narrative description of the work and intent in this phase."
+          },
+          "target_outcome": {
+            "type": "string",
+            "description": "What success looks like at the end of this phase."
+          },
+          "emphasis_lanes": {
+            "type": "array",
+            "description": "Which MAPTST lanes should be emphasized during this phase.",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 0
+          },
+          "notes": {
+            "type": "string",
+            "description": "Any extra guidance or caveats for this phase."
+          }
+        }
+      }
+    },
+    "guidance_for_maptst": {
+      "type": "string",
+      "description": "Narrative guidance on how MAPTST should interpret this trajectory when producing a plan."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Any miscellaneous notes that do not fit elsewhere."
+    }
+  },
+  "required": [
+    "project_id",
+    "original_goal",
+    "refined_goal",
+    "maptst_goal",
+    "lanes",
+    "horizon",
+    "risk_profile",
+    "phases"
+  ]
+}
+

@@ -1,0 +1,23 @@
+{
+  "title": "EmailUnreadFetchSummary",
+  "type": "object",
+  "properties": {
+    "total_unread": {
+      "type": "integer"
+    },
+    "fetched_count": {
+      "type": "integer"
+    },
+    "first_subject": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "fetched_count",
+    "first_subject",
+    "total_unread"
+  ],
+  "additionalProperties": false,
+  "name": "EmailUnreadFetchSummary",
+  "strict": true
+}

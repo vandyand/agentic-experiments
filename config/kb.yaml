@@ -1,0 +1,123 @@
+# Knowledge stack configuration
+# Local override of kb.example.yaml.
+
+memgraph:
+  uri: "bolt://localhost:7687"
+  username: ""
+  password: ""
+  database: ""
+
+vector_store:
+  backend: "chroma"
+  global:
+    path: "./data/vector/global"
+    collection: "global_docs"
+  per_agent:
+    base_path: "./data/vector/agents"
+    collection_prefix: "agent_"
+
+formal_kb:
+  path: "./data/formal/opencyc.owl"
+  reasoner: "owlready2"
+
+wikidata:
+  # Compressed JSON dump from Wikidata (see scripts/download_wikidata.sh)
+  # Tools stream directly from this .gz file.
+  raw_path: "./data/wikidata/raw/latest-all.json.gz"
+  subset_path: "./data/wikidata/processed/dev-subset.jsonl"
+  mode: "subset"  # or "full"
+  batch_size: 10000
+  resume_state_path: "./data/wikidata/processed/import_state.json"
+  # Approximate total number of entities/items in the full dump.
+  # Used only for progress estimates; safe to tweak.
+  approx_total_entities: 100000000
+  # Optional: restrict which Wikidata properties (P-IDs) we ingest as
+  # relationships or literal claims. This dramatically reduces graph size
+  # and speeds up hydration.
+  property_whitelist:
+    - P31       # instance of
+    - P279      # subclass of
+    - P1647     # subproperty of
+    - P1763     # uses
+    - P461      # opposite of
+    - P460      # said to be the same as
+    - P527      # has part
+    - P361      # part of
+    - P580      # start time
+    - P582      # end time
+    - P2888     # said to be related to
+    - P18       # image
+    - P21       # sex or gender
+    - P25       # mother
+    - P22       # father
+    - P26       # spouse
+    - P40       # child
+    - P39       # position held
+    - P108      # employer
+    - P166      # award received
+    - P101      # field of work
+    - P69       # educated at
+    - P106      # occupation
+    - P937      # work location
+    - P1566     # GeoNames ID
+    - P571      # inception
+    - P576      # dissolved
+    - P569      # date of birth
+    - P570      # date of death
+    - P735      # given name
+    - P734      # family name
+    - P112      # founder
+    - P127      # owned by
+    - P131      # located in
+    - P159      # headquarters location
+    - P17       # country
+    - P452      # industry
+    - P414      # stock exchange
+    - P149      # competition
+    - P264      # record label
+    - P449      # original broadcaster
+    - P2130     # economic index
+    - P50       # author
+    - P123      # published by
+    - P272      # production company
+    - P155      # follows
+    - P156      # followed by
+    - P1365     # replaced by
+    - P1366     # replaces
+    - P136      # genre
+    - P921      # main subject
+    - P495      # country of origin
+    - P407      # language of work
+    - P500      # headquarters
+    - P625      # coordinate location
+    - P276      # location
+    - P135      # movement
+    - P373      # commons category
+    - P680      # key people
+    - P2561     # name
+    - P2302     # subject of statement
+    - P1810     # subject named as
+    - P463      # member of
+    - P1001     # applies to jurisdiction
+    - P706      # geographic region
+    - P410      # military rank
+    - P2048     # height
+    - P2046     # area
+    - P1114     # quantity
+    - P2672     # property constraint
+    - P1382     # partially coincides with
+    - P856      # official website
+    - P854      # reference URL
+    - P953      # full work available at URL
+    - P2609     # ORCID ID
+    - P227      # GND ID
+    - P244      # Library of Congress ID
+    - P813      # retrieved
+    - P248      # stated in
+    - P1310     # statement disputed by
+    - P1319     # earliest date
+    - P1320     # latest date
+    - P585      # point in time
+    - P1889     # different from
+    - P2702     # encoded in
+    - P1423     # template's main topic

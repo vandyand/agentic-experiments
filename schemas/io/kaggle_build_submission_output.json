@@ -1,0 +1,39 @@
+{
+  "type": "object",
+  "title": "KaggleBuildSubmissionOutput",
+  "description": "Output summary for a Kaggle submission-building operation.",
+  "additionalProperties": false,
+  "properties": {
+    "competition_id": {
+      "type": "string",
+      "description": "Kaggle competition slug for which the submission was built."
+    },
+    "submission_path": {
+      "type": "string",
+      "description": "Path to the generated submission CSV file."
+    },
+    "row_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of rows in the submission file."
+    },
+    "missing_values_present": {
+      "type": "boolean",
+      "description": "True if any missing/empty values were detected in the submission file."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Optional notes about validation (e.g. missing required columns, relaxed checks)."
+    }
+  },
+  "required": [
+    "competition_id",
+    "submission_path",
+    "row_count",
+    "missing_values_present",
+    "notes"
+  ],
+  "name": "KaggleBuildSubmissionOutput",
+  "strict": true
+}
+

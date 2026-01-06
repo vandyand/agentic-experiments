@@ -1,0 +1,28 @@
+{
+  "capability_id": "kaggle-build-submission",
+  "name": "Build Kaggle Submission From Predictions",
+  "description": "Validates a model predictions CSV for a given Kaggle competition and writes a submission CSV ready for upload.",
+  "tags": [
+    "kaggle",
+    "submission",
+    "validation"
+  ],
+  "input_schema": {
+    "$schema_ref": "schemas/io/kaggle_build_submission_input.json"
+  },
+  "output_schema": {
+    "$schema_ref": "schemas/io/kaggle_build_submission_output.json"
+  },
+  "effect_schemas": [
+    {
+      "kind": "kaggle.submission",
+      "summary_schema": {
+        "$schema_ref": "schemas/effects/kaggle_submission_effect_summary.json"
+      }
+    }
+  ],
+  "implementation": {
+    "kind": "python_function"
+  }
+}
+

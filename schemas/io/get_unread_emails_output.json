@@ -1,0 +1,53 @@
+{
+  "title": "GetUnreadEmailsOutput",
+  "type": "object",
+  "properties": {
+    "success": {
+      "type": "boolean"
+    },
+    "emails": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "snippet": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "from",
+          "subject"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "nextPageToken": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "resultSizeEstimate": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "emails",
+    "nextPageToken",
+    "resultSizeEstimate",
+    "success"
+  ],
+  "additionalProperties": false,
+  "name": "GetUnreadEmailsOutput",
+  "strict": true
+}

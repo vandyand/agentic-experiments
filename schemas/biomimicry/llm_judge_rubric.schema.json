@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LlmJudgeRubric",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "correctness": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "efficiency": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "clarity": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "overall_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "reasoning": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "correctness",
+    "efficiency",
+    "clarity",
+    "overall_score",
+    "reasoning"
+  ]
+}

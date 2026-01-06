@@ -1,0 +1,72 @@
+{
+  "type": "object",
+  "title": "KaggleFetchLeaderboardOutput",
+  "description": "Output summary of recent submissions for a Kaggle competition.",
+  "additionalProperties": false,
+  "properties": {
+    "competition_id": {
+      "type": "string",
+      "description": "Kaggle competition slug."
+    },
+    "submissions": {
+      "type": "array",
+      "description": "List of recent submissions for this account on the competition.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "file_name": {
+            "type": "string",
+            "description": "Submission file name as reported by Kaggle."
+          },
+          "date": {
+            "type": "string",
+            "description": "Submission date string as reported by Kaggle CLI."
+          },
+          "description": {
+            "type": "string",
+            "description": "Submission description message."
+          },
+          "status": {
+            "type": "string",
+            "description": "Submission status string."
+          },
+          "public_score": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Public score for this submission when available, else null."
+          },
+          "private_score": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Private score when available (after competition ends), else null."
+          }
+        },
+        "required": [
+          "file_name",
+          "date",
+          "description",
+          "status",
+          "public_score",
+          "private_score"
+        ]
+      }
+    },
+    "notes": {
+      "type": "string",
+      "description": "Optional notes about the fetch (e.g. CLI unavailable, parse issues)."
+    }
+  },
+  "required": [
+    "competition_id",
+    "submissions",
+    "notes"
+  ],
+  "name": "KaggleFetchLeaderboardOutput",
+  "strict": true
+}
+

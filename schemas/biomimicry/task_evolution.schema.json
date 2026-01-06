@@ -1,0 +1,20 @@
+{
+  "type": "object",
+  "title": "TaskEvolutionResult",
+  "additionalProperties": false,
+  "additionalProperties": false,
+  "properties": {
+    "new_input_template": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "A mutated version of the task input template. It should preserve the overall structure and keys of the original template but adjust values (e.g., code snippet, parameters) to create a slightly harder or more diverse instance."
+    },
+    "new_description": {
+      "type": "string",
+      "minLength": 1,
+      "description": "A short natural-language description of the mutated task."
+    }
+  },
+  "required": ["new_input_template", "new_description"]
+}
+

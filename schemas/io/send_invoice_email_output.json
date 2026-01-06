@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "success",
+        "failed"
+      ]
+    },
+    "message_id": {
+      "type": "string"
+    },
+    "provider": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "message_id",
+    "provider",
+    "status"
+  ],
+  "additionalProperties": false,
+  "name": "generated_schema",
+  "strict": true
+}

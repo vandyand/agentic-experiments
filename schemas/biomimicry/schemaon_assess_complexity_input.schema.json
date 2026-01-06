@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "title": "SchemaonAssessComplexityInput",
+  "additionalProperties": false,
+  "properties": {
+    "function_name": {
+      "type": "string"
+    },
+    "parameters": {
+      "type": "array"
+    },
+    "return_type": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "function_name",
+    "parameters",
+    "return_type"
+  ]
+}
+

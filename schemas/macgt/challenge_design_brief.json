@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MacgtChallengeDesignBrief",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "instruction": {
+      "type": "string",
+      "description": "High-level natural-language description of a coding challenge that can be solved by implementing a single Python function."
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": ["easy", "medium", "hard"],
+      "description": "Approximate difficulty for the challenge."
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Optional topical tags like 'arrays', 'graphs', 'dp'."
+    }
+  },
+  "required": ["instruction", "difficulty"]
+}
+

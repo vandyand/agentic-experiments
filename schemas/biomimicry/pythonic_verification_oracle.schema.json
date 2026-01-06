@@ -1,0 +1,49 @@
+{
+  "type": "object",
+  "title": "PythonicVerificationOracle",
+  "additionalProperties": false,
+  "properties": {
+    "type": {
+      "type": "string",
+      "description": "Kind of verification oracle to use.",
+      "enum": [
+        "python_lambda",
+        "executable_spec",
+        "equivalence_class",
+        "statistical_test"
+      ]
+    },
+    "python_lambda": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Python lambda source code implementing the oracle, e.g. \"lambda result, inp: ...\" when type == 'python_lambda'."
+    },
+    "executable_spec": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Optional reference implementation or executable spec used to generate expected outputs."
+    },
+    "equivalence_class": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Optional description of input/output equivalence classes or invariants."
+    },
+    "statistical_test": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Optional description of a statistical test to apply over input/output distributions."
+    }
+  },
+  "required": [
+    "type"
+  ]
+}
+

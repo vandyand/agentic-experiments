@@ -1,0 +1,16 @@
+{
+  "capabilities": [
+    "schemas/examples/send_invoice_email_capability.json",
+    "schemas/examples/send_invoice_email_python_capability.json",
+    "schemas/examples/send-payment-reminder-email-python.json",
+    "schemas/examples/get_unread_emails_python_capability.json",
+    "schemas/examples/get_emails_python_capability.json",
+    "schemas/examples/record_payment_event_python_capability.json",
+    "schemas/examples/kaggle_fetch_competition_metadata_capability.json",
+    "schemas/examples/kaggle_download_competition_data_capability.json",
+    "schemas/examples/kaggle_build_submission_capability.json",
+    "schemas/examples/kaggle_submit_solution_capability.json",
+    "schemas/examples/kaggle_fetch_leaderboard_capability.json",
+    "schemas/examples/sklearn_fetch_doc_capability.json"
+  ]
+}

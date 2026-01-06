@@ -1,0 +1,41 @@
+# Knowledge stack configuration (example)
+# Copy to kb.yaml and adjust for your environment.
+
+memgraph:
+  # Bolt URL, typically bolt://HOST:PORT
+  uri: "bolt://localhost:7687"
+  # Optional auth (Memgraph often runs without auth in local dev)
+  username: ""
+  password: ""
+  # Future-proof: if we ever use named databases
+  database: ""
+
+vector_store:
+  # Backend can be: "chroma", "qdrant", or another supported implementation
+  backend: "chroma"
+
+  global:
+    # For file-backed backends, where to store the global collection(s)
+    path: "./data/vector/global"
+    collection: "global_docs"
+
+  per_agent:
+    # Base directory for per-agent vector memories
+    base_path: "./data/vector/agents"
+    collection_prefix: "agent_"
+
+formal_kb:
+  # Path to OWL/RDF file(s) for OpenCyc / KBpedia slice
+  path: "./data/formal/opencyc.owl"
+  # Reasoner implementation to use in Python (e.g., "owlready2")
+  reasoner: "owlready2"
+
+# Environment variable overrides (convention only, not auto-wired here):
+#
+# - MEMGRAPH_URI           → overrides memgraph.uri
+# - MEMGRAPH_USERNAME      → overrides memgraph.username
+# - MEMGRAPH_PASSWORD      → overrides memgraph.password
+# - VECTOR_BACKEND         → overrides vector_store.backend
+# - VECTOR_GLOBAL_PATH     → overrides vector_store.global.path
+# - VECTOR_PER_AGENT_PATH  → overrides vector_store.per_agent.base_path
+# - FORMAL_KB_PATH         → overrides formal_kb.path

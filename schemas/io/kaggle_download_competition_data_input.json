@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "title": "KaggleDownloadCompetitionDataInput",
+  "description": "Input for downloading Kaggle competition data using the Kaggle CLI.",
+  "properties": {
+    "competition_id": {
+      "type": "string",
+      "description": "Short Kaggle competition slug (e.g. 'titanic').",
+      "minLength": 1
+    },
+    "download_dir": {
+      "type": "string",
+      "description": "Optional target directory for downloaded files. If omitted, a default under data/kaggle/<competition_id> will be used."
+    },
+    "force": {
+      "type": "boolean",
+      "description": "If true, force a fresh download even if download_dir already contains files.",
+      "default": false
+    }
+  },
+  "required": [
+    "competition_id"
+  ],
+  "additionalProperties": false,
+  "name": "KaggleDownloadCompetitionDataInput",
+  "strict": true
+}
+

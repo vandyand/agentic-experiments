@@ -1,0 +1,51 @@
+{
+  "servers": {
+    "registry": {
+      "command": "npx",
+      "args": [
+        "@smithery/cli",
+        "run",
+        "@aloshy-ai/smithery-registry-mcp"
+      ],
+      "env": {}
+    },
+    "installer": {
+      "command": "node",
+      "args": [
+        "/home/kingjames/agents/external_mcp/mcp-installer/lib/index.mjs"
+      ],
+      "env": {}
+    },
+    "demo": {
+      "command": "python3",
+      "args": [
+        "mcp_host/demo_server.py"
+      ],
+      "env": {}
+    },
+    "example_server": {
+      "command": "node",
+      "args": [
+        "server.js",
+        "--port",
+        "8000"
+      ],
+      "env": {}
+    },
+    "searxng": {
+      "command": "searxng-mcp",
+      "args": [],
+      "env": {}
+    },
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "@playwright/mcp@latest",
+        "--isolated"
+      ],
+      "env": {},
+      "transport": "streamable_http",
+      "url": "http://localhost:3344/mcp"
+    }
+  }
+}

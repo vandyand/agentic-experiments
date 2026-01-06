@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/MarketCorpusRecord.json",
+  "title": "MarketCorpusRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "ts": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO8601 timestamp in UTC"
+    },
+    "source": {
+      "type": "string",
+      "description": "Origin of the artefact, e.g. 'fiverr', 'upwork', 'google', 'direct_url', 'web_research'"
+    },
+    "kind": {
+      "type": "string",
+      "description": "Category of artefact, e.g. 'search_result', 'gig_listing', 'category_page', 'top_page'"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "URL of the page or resource",
+      "nullable": true
+    },
+    "title": {
+      "type": "string",
+      "description": "Short title or headline; may be empty",
+      "nullable": true
+    },
+    "raw_html": {
+      "type": "string",
+      "description": "Raw HTML of the page when captured",
+      "nullable": true
+    },
+    "extracted_text": {
+      "type": "string",
+      "description": "Plain-text extracted content or summary",
+      "nullable": true
+    },
+    "context": {
+      "type": "object",
+      "description": "Additional metadata such as marketplace, price, currency, category, query_label, etc.",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "number",
+          "boolean",
+          "null"
+        ]
+      }
+    }
+  },
+  "required": [
+    "ts",
+    "source",
+    "kind"
+  ]
+}

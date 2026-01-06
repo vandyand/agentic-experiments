@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/macgt_assessment_report.json",
+  "type": "object",
+  "properties": {
+    "team_id": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "overall_rating": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "strengths": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 0
+    },
+    "weaknesses": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 0
+    },
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 0
+    },
+    "complexity_profile": {
+      "type": "object",
+      "properties": {
+        "easy": {
+          "type": "object",
+          "properties": {
+            "success_rate": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "notes": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "success_rate",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "medium": {
+          "type": "object",
+          "properties": {
+            "success_rate": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "notes": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "success_rate",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "hard": {
+          "type": "object",
+          "properties": {
+            "success_rate": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "notes": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "success_rate",
+            "notes"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "easy",
+        "medium",
+        "hard"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "team_id",
+    "summary",
+    "overall_rating",
+    "strengths",
+    "weaknesses",
+    "recommendations",
+    "complexity_profile"
+  ],
+  "additionalProperties": false
+}

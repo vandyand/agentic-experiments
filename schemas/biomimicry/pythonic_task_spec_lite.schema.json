@@ -1,0 +1,130 @@
+{
+  "type": "object",
+  "title": "PythonicTaskSpecLite",
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "description": "Opaque identifier for this task."
+    },
+    "description": {
+      "type": "string",
+      "description": "Free-form natural language description of the problem."
+    },
+    "problem_type": {
+      "type": "string",
+      "description": "Coarse category of the problem.",
+      "enum": [
+        "list_processing",
+        "string_processing",
+        "numeric",
+        "matrix",
+        "graph"
+      ]
+    },
+    "input_type": {
+      "type": "string",
+      "description": "Primary input type for the solver.",
+      "enum": [
+        "list_int",
+        "list_str",
+        "string",
+        "int",
+        "matrix_int"
+      ]
+    },
+    "input_min_length": {
+      "type": "integer",
+      "description": "Minimum length for list/string inputs (inclusive)."
+    },
+    "input_max_length": {
+      "type": "integer",
+      "description": "Maximum length for list/string inputs (inclusive)."
+    },
+    "input_min_value": {
+      "type": "integer",
+      "description": "Minimum integer value for numeric or list elements."
+    },
+    "input_max_value": {
+      "type": "integer",
+      "description": "Maximum integer value for numeric or list elements."
+    },
+    "input_max_str_len": {
+      "type": "integer",
+      "description": "Maximum length for individual strings inside list_str or string problems."
+    },
+    "input_min_rows": {
+      "type": "integer",
+      "description": "Minimum number of rows for matrix_int problems."
+    },
+    "input_max_rows": {
+      "type": "integer",
+      "description": "Maximum number of rows for matrix_int problems."
+    },
+    "input_min_cols": {
+      "type": "integer",
+      "description": "Minimum number of columns for matrix_int problems."
+    },
+    "input_max_cols": {
+      "type": "integer",
+      "description": "Maximum number of columns for matrix_int problems."
+    },
+    "output_type": {
+      "type": "string",
+      "description": "Primary output type of the solver.",
+      "enum": [
+        "list_int",
+        "list_str",
+        "string",
+        "int",
+        "matrix_int",
+        "bool"
+      ]
+    },
+    "python_lambda_oracle": {
+      "type": "string",
+      "description": "Python lambda expression that evaluates correctness, e.g. \"lambda result, inp: ...\"."
+    },
+    "examples": {
+      "type": "array",
+      "description": "Example input/output pairs illustrating the task.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "input": {
+            "type": "string",
+            "description": "Example input value for the task, serialized as JSON or Python literal in string form."
+          },
+          "output": {
+            "type": "string",
+            "description": "Expected output value for the task, serialized as JSON or Python literal in string form."
+          }
+        },
+        "required": [
+          "input",
+          "output"
+        ]
+      }
+    }
+  },
+  "required": [
+    "task_id",
+    "description",
+    "problem_type",
+    "input_type",
+    "input_min_length",
+    "input_max_length",
+    "input_min_value",
+    "input_max_value",
+    "input_max_str_len",
+    "input_min_rows",
+    "input_max_rows",
+    "input_min_cols",
+    "input_max_cols",
+    "output_type",
+    "python_lambda_oracle",
+    "examples"
+  ]
+}
+

@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "title": "KaggleBuildSubmissionInput",
+  "description": "Input for building and validating a Kaggle submission file from model predictions.",
+  "properties": {
+    "competition_id": {
+      "type": "string",
+      "description": "Kaggle competition slug (e.g. 'titanic').",
+      "minLength": 1
+    },
+    "predictions_path": {
+      "type": "string",
+      "description": "Path to a CSV file containing model predictions."
+    },
+    "output_submission_path": {
+      "type": "string",
+      "description": "Optional target path for the submission CSV. If omitted, a default under data/kaggle/<competition_id>/submission.csv will be used."
+    },
+    "context": {
+      "type": "object",
+      "description": "Optional KaggleCompetitionContext-like object (should conform to schemas/kaggle/competition_context.schema.json). Used to validate required columns and row counts when available."
+    }
+  },
+  "required": [
+    "competition_id",
+    "predictions_path"
+  ],
+  "additionalProperties": false,
+  "name": "KaggleBuildSubmissionInput",
+  "strict": true
+}
+

@@ -1,0 +1,33 @@
+{
+  "type": "object",
+  "title": "KaggleMetadataEffectSummary",
+  "description": "Lightweight summary of a Kaggle competition metadata fetch operation.",
+  "additionalProperties": false,
+  "properties": {
+    "competition_id": {
+      "type": "string",
+      "description": "Kaggle competition slug for which metadata was fetched."
+    },
+    "fetched_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when metadata was fetched."
+    },
+    "source": {
+      "type": "string",
+      "description": "Source used to obtain metadata (e.g. 'kaggle-api', 'stub')."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Optional notes or warnings about the metadata (e.g. partial fields)."
+    }
+  },
+  "required": [
+    "competition_id",
+    "fetched_at",
+    "source"
+  ],
+  "name": "KaggleMetadataEffectSummary",
+  "strict": true
+}
+

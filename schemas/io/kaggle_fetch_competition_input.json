@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "title": "KaggleFetchCompetitionInput",
+  "description": "Input for fetching Kaggle competition metadata.",
+  "properties": {
+    "competition_id": {
+      "type": "string",
+      "description": "Short Kaggle competition slug (e.g. 'titanic').",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "competition_id"
+  ],
+  "additionalProperties": false,
+  "name": "KaggleFetchCompetitionInput",
+  "strict": true
+}
+

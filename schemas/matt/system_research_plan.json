@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MattSystemResearchPlan",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "focus_summary": {
+      "type": "string",
+      "description": "Short description of what the SystemResearcher will look for in the codebase."
+    },
+    "file_queries": {
+      "type": "array",
+      "description": "A small set of read-only file exploration queries.",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "description"
+        ],
+        "properties": {
+          "description": {
+            "type": "string",
+            "description": "Natural-language description of what this query is trying to inspect."
+          },
+          "glob_patterns": {
+            "type": "array",
+            "description": "File glob patterns relative to the repo root (e.g., \"schemas/maptst/*.json\", \"**/macgt_*.py\").",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 0
+          },
+          "max_files": {
+            "type": "integer",
+            "description": "Maximum number of files to inspect for this query.",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "max_snippet_chars": {
+            "type": "integer",
+            "description": "Maximum characters of text to capture per file.",
+            "minimum": 200,
+            "maximum": 8000
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "string",
+      "description": "Any extra guidance for how to interpret the exploration results."
+    }
+  },
+  "required": [
+    "focus_summary",
+    "file_queries"
+  ]
+}
+

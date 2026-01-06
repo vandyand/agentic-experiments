@@ -1,0 +1,23 @@
+{
+  "capability_id": "get-emails-python",
+  "name": "Get Emails (Python)",
+  "description": "Fetches a list of emails via the PragmagEn email HTTP service, optionally filtered via a Gmail search query.",
+  "tags": ["email", "inbox", "search"],
+  "input_schema": {
+    "$schema_ref": "schemas/io/get_emails_input.json"
+  },
+  "output_schema": {
+    "$schema_ref": "schemas/io/get_emails_output.json"
+  },
+  "effect_schemas": [
+    {
+      "kind": "email.fetch",
+      "summary_schema": {
+        "$schema_ref": "schemas/effects/email_fetch_summary.json"
+      }
+    }
+  ],
+  "implementation": {
+    "kind": "python_function"
+  }
+}

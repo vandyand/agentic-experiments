@@ -1,0 +1,144 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "KaggleTabularPipelineSpec",
+  "type": "object",
+  "description": "Declarative specification for a tabular Kaggle solution pipeline that can be compiled into an sklearn.Pipeline.",
+  "additionalProperties": false,
+  "required": [
+    "competition_id",
+    "target_column",
+    "metric",
+    "steps"
+  ],
+  "properties": {
+    "competition_id": {
+      "type": "string",
+      "description": "Short Kaggle competition slug identifier (e.g. 'titanic')."
+    },
+    "target_column": {
+      "type": "string",
+      "description": "Name of the target column in the training data."
+    },
+    "metric": {
+      "type": "object",
+      "description": "Metric configuration for the competition.",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "higher_is_better"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Short name of the metric (e.g. 'accuracy', 'log_loss', 'rmse')."
+        },
+        "higher_is_better": {
+          "type": "boolean",
+          "description": "Whether larger metric values indicate better performance."
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "description": "Ordered list of pipeline steps to be composed into an sklearn.Pipeline.",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/PipelineStep"
+      }
+    },
+    "custom_transformers": {
+      "type": "object",
+      "description": "Optional registry of custom transformers that can be referenced from steps.",
+      "additionalProperties": {
+        "$ref": "#/definitions/CustomTransformerRef"
+      }
+    }
+  },
+  "definitions": {
+    "PipelineStep": {
+      "type": "object",
+      "description": "Configuration for a single pipeline step.",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "type",
+        "estimator"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Unique name for this step within the pipeline."
+        },
+        "type": {
+          "type": "string",
+          "description": "High-level category of the step.",
+          "enum": [
+            "imputer",
+            "scaler",
+            "encoder",
+            "feature_selector",
+            "model",
+            "custom_transformer"
+          ]
+        },
+        "estimator": {
+          "type": "string",
+          "description": "Logical estimator identifier (e.g. 'SimpleImputer', 'StandardScaler', 'OneHotEncoder', 'LogisticRegression')."
+        },
+        "params": {
+          "type": "object",
+          "description": "Hyperparameters for the estimator; for strict JSON-schema hydration we keep this as an empty object and let Python code own actual defaults and tuning logic.",
+          "additionalProperties": false
+        },
+        "features": {
+          "type": "array",
+          "description": "Optional subset of feature columns used by this step (for now, advisory metadata).",
+          "items": {
+            "type": "string"
+          }
+        },
+        "constraints": {
+          "type": "object",
+          "description": "Optional constraints or hints for this step (e.g. max_depth, n_estimators, latency budget). Kept empty for strict JSON-schema hydration.",
+          "additionalProperties": false
+        },
+        "custom_transformer_id": {
+          "type": "string",
+          "description": "If type == 'custom_transformer', identifier referring into `custom_transformers`."
+        }
+      }
+    },
+    "CustomTransformerRef": {
+      "type": "object",
+      "description": "Reference to a custom transformer, potentially backed by Schemaon / pythonic code.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Stable identifier for the transformer."
+        },
+        "kind": {
+          "type": "string",
+          "description": "Implementation kind, e.g. 'schemaon', 'pythonic_task', or 'inline_code'."
+        },
+        "description": {
+          "type": "string",
+          "description": "Human-readable description of what this transformer does."
+        },
+        "task_id": {
+          "type": "string",
+          "description": "If kind == 'pythonic_task', the TaskSpec id to invoke."
+        },
+        "schemaon_id": {
+          "type": "string",
+          "description": "If kind == 'schemaon', the Schemaon solver id."
+        }
+      }
+    }
+  }
+}
+

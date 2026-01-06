@@ -1,0 +1,23 @@
+{
+  "title": "RecordPaymentEventOutput",
+  "type": "object",
+  "properties": {
+    "success": {
+      "type": "boolean"
+    },
+    "stored": {
+      "type": "boolean"
+    },
+    "ledger_path": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "ledger_path",
+    "stored",
+    "success"
+  ],
+  "additionalProperties": false,
+  "name": "RecordPaymentEventOutput",
+  "strict": true
+}

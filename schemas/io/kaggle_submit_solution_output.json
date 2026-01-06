@@ -1,0 +1,41 @@
+{
+  "type": "object",
+  "title": "KaggleSubmitSolutionOutput",
+  "description": "Output summary for a Kaggle competition submission.",
+  "additionalProperties": false,
+  "properties": {
+    "competition_id": {
+      "type": "string",
+      "description": "Kaggle competition slug."
+    },
+    "submission_path": {
+      "type": "string",
+      "description": "Path to the submission CSV that was uploaded."
+    },
+    "status": {
+      "type": "string",
+      "description": "High-level status of the submission attempt (e.g. 'submitted', 'failed', 'skipped')."
+    },
+    "message": {
+      "type": "string",
+      "description": "Raw or human-readable response from the Kaggle CLI describing the outcome."
+    },
+    "public_score": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Public leaderboard score when known, otherwise null."
+    }
+  },
+  "required": [
+    "competition_id",
+    "submission_path",
+    "status",
+    "message",
+    "public_score"
+  ],
+  "name": "KaggleSubmitSolutionOutput",
+  "strict": true
+}
+

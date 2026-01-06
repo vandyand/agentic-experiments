@@ -1,0 +1,38 @@
+{
+  "type": "object",
+  "title": "KaggleLeaderboardEffectSummary",
+  "description": "Effect summary for fetching recent submissions / leaderboard stats.",
+  "additionalProperties": false,
+  "properties": {
+    "competition_id": {
+      "type": "string",
+      "description": "Kaggle competition slug."
+    },
+    "submission_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of submissions returned in this fetch."
+    },
+    "best_public_score": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Best public score among returned submissions, if any."
+    },
+    "fetched_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the fetch was performed."
+    }
+  },
+  "required": [
+    "competition_id",
+    "submission_count",
+    "best_public_score",
+    "fetched_at"
+  ],
+  "name": "KaggleLeaderboardEffectSummary",
+  "strict": true
+}
+

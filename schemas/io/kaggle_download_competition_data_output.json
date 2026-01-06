@@ -1,0 +1,49 @@
+{
+  "type": "object",
+  "title": "KaggleDownloadCompetitionDataOutput",
+  "description": "Output summary for a Kaggle competition data download operation.",
+  "additionalProperties": false,
+  "properties": {
+    "competition_id": {
+      "type": "string",
+      "description": "Kaggle competition slug for which data was downloaded."
+    },
+    "download_dir": {
+      "type": "string",
+      "description": "Directory where competition files were downloaded."
+    },
+    "files": {
+      "type": "array",
+      "description": "List of downloaded files and their sizes.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "size_bytes"],
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Absolute or relative path to the file."
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "File size in bytes."
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "string",
+      "description": "Optional notes about the download (errors, warnings, stub behavior)."
+    }
+  },
+  "required": [
+    "competition_id",
+    "download_dir",
+    "files",
+    "notes"
+  ],
+  "name": "KaggleDownloadCompetitionDataOutput",
+  "strict": true
+}
+

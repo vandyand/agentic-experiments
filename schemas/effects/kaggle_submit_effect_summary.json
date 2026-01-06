@@ -1,0 +1,34 @@
+{
+  "type": "object",
+  "title": "KaggleSubmitEffectSummary",
+  "description": "Effect summary for submitting a Kaggle competition solution.",
+  "additionalProperties": false,
+  "properties": {
+    "competition_id": {
+      "type": "string",
+      "description": "Kaggle competition slug."
+    },
+    "submission_path": {
+      "type": "string",
+      "description": "Path to the submission file that was uploaded."
+    },
+    "status": {
+      "type": "string",
+      "description": "High-level submission status (e.g. 'submitted', 'failed', 'skipped')."
+    },
+    "submitted_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the submission command completed."
+    }
+  },
+  "required": [
+    "competition_id",
+    "submission_path",
+    "status",
+    "submitted_at"
+  ],
+  "name": "KaggleSubmitEffectSummary",
+  "strict": true
+}
+

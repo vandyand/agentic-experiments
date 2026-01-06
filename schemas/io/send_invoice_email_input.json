@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "properties": {
+    "to": {
+      "type": "string",
+      "format": "email"
+    },
+    "invoice_id": {
+      "type": "string"
+    },
+    "subject": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "invoice_id",
+    "subject",
+    "to"
+  ],
+  "additionalProperties": false,
+  "name": "generated_schema",
+  "strict": true
+}

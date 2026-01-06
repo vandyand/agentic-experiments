@@ -1,0 +1,27 @@
+{
+  "capability_id": "send-payment-reminder-email-python",
+  "name": "Send Payment Reminder Email (Python Mock)",
+  "description": "Sends a polite payment reminder email for an overdue invoice using a Python-based (mock) implementation. Accepts recipient and invoice identifiers and returns a send status plus optional provider metadata.",
+  "tags": [
+    "billing",
+    "email",
+    "reminder"
+  ],
+  "input_schema": {
+    "$schema_ref": "schemas/io/send_invoice_email_input.json"
+  },
+  "output_schema": {
+    "$schema_ref": "schemas/io/send_invoice_email_output.json"
+  },
+  "effect_schemas": [
+    {
+      "kind": "email.send",
+      "summary_schema": {
+        "$schema_ref": "schemas/effects/email_send_effect_summary.json"
+      }
+    }
+  ],
+  "implementation": {
+    "kind": "python_function"
+  }
+}

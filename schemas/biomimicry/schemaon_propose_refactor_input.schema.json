@@ -1,0 +1,18 @@
+{
+  "type": "object",
+  "title": "SchemaonProposeRefactorInput",
+  "additionalProperties": false,
+  "properties": {
+    "complexity_score": {
+      "type": "integer"
+    },
+    "reasoning": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "complexity_score",
+    "reasoning"
+  ]
+}
+

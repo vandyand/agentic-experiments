@@ -1,0 +1,28 @@
+{
+  "capability_id": "kaggle-download-competition-data",
+  "name": "Download Kaggle Competition Data",
+  "description": "Downloads competition data files for a given Kaggle competition using the Kaggle CLI and returns a summary of downloaded files.",
+  "tags": [
+    "kaggle",
+    "download",
+    "data-discovery"
+  ],
+  "input_schema": {
+    "$schema_ref": "schemas/io/kaggle_download_competition_data_input.json"
+  },
+  "output_schema": {
+    "$schema_ref": "schemas/io/kaggle_download_competition_data_output.json"
+  },
+  "effect_schemas": [
+    {
+      "kind": "kaggle.download",
+      "summary_schema": {
+        "$schema_ref": "schemas/effects/kaggle_download_effect_summary.json"
+      }
+    }
+  ],
+  "implementation": {
+    "kind": "python_function"
+  }
+}
+

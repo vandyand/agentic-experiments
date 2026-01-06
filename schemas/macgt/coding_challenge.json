@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MacgtCodingChallenge",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "challenge_id": {
+      "type": "string",
+      "description": "Stable identifier for this coding challenge."
+    },
+    "title": {
+      "type": "string",
+      "description": "Short human-readable title."
+    },
+    "description": {
+      "type": "string",
+      "description": "Detailed natural-language description of the problem."
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": ["easy", "medium", "hard"],
+      "description": "Approximate difficulty level."
+    },
+    "language": {
+      "type": "string",
+      "enum": ["python"],
+      "description": "Target implementation language for the solution."
+    },
+    "target_function": {
+      "type": "string",
+      "description": "Name of the function that solutions must implement (e.g., 'solve')."
+    },
+    "starter_code": {
+      "type": "string",
+      "description": "Starter code or function skeleton that solutions should extend."
+    },
+    "input_description": {
+      "type": "string",
+      "description": "Description of the expected input structure for the target function."
+    },
+    "output_description": {
+      "type": "string",
+      "description": "Description of the expected output structure for the target function."
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Optional list of additional problem constraints."
+    },
+    "hints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Optional list of hints that can be revealed progressively."
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Free-form tags for categorization (e.g., 'arrays', 'dynamic-programming')."
+    },
+    "tests": {
+      "type": "array",
+      "description": "Example test cases described as input/output pairs.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Identifier for this test case."
+          },
+          "description": {
+            "type": "string",
+            "description": "Short description of what this test case covers."
+          },
+          "input": {
+            "type": "string",
+            "description": "JSON-encoded input value that will be passed to the target function."
+          },
+          "expected_output": {
+            "type": "string",
+            "description": "JSON-encoded expected return value from the target function for this input."
+          }
+        },
+        "required": ["id", "input", "expected_output"]
+      }
+    },
+    "evaluation_notes": {
+      "type": "string",
+      "description": "Free-form notes about how challenge solutions should be evaluated or scored."
+    }
+  },
+  "required": ["challenge_id", "title", "description", "difficulty", "language", "target_function", "input_description", "output_description", "tests"]
+}
+

@@ -1,0 +1,61 @@
+Create a JSON Schema for an object named `PythonicTaskSpecLite`.
+
+This schema will be used as an OpenAI `json_schema` response_format in STRICT mode.
+It must therefore obey these constraints:
+- ALL properties must be explicitly enumerated.
+- Nested objects must have `"additionalProperties": false`.
+- The top-level `"required"` array must include EVERY key in `"properties"`.
+
+The object describes a Pythonic computational task with a simple, hydrator-friendly shape:
+
+Top-level object:
+- `type`: "object"
+- `title`: "PythonicTaskSpecLite"
+- `additionalProperties`: false
+
+Properties:
+- `task_id` (string):
+  - Opaque identifier for the task.
+
+- `description` (string):
+  - Free-form natural language description of the problem.
+
+- `problem_type` (string, enum):
+  - One of: ["list_processing", "string_processing", "numeric", "matrix", "graph"].
+
+- `input_type` (string, enum):
+  - One of: ["list_int", "list_str", "string", "int", "matrix_int"].
+
+- `input_params` (object):
+  - `additionalProperties`: false
+  - Optional numeric fields that control input generation:
+    - `min_length` (integer)
+    - `max_length` (integer)
+    - `min_value` (integer)
+    - `max_value` (integer)
+    - `max_str_len` (integer)
+    - `min_rows` (integer)
+    - `max_rows` (integer)
+    - `min_cols` (integer)
+    - `max_cols` (integer)
+
+- `output_type` (string, enum):
+  - One of: ["list_int", "list_str", "string", "int", "matrix_int", "bool"].
+
+- `python_lambda_oracle` (string):
+  - Python lambda expression source code that evaluates correctness.
+  - For example: "lambda result, inp: isinstance(result, list) and sorted(inp) == result".
+
+- `examples` (array of objects):
+  - Each example object MUST have:
+    - `input` (any type)
+    - `output` (any type)
+  - The examples array itself MUST be present (it can be empty).
+  - The example objects MUST have `"additionalProperties": false`.
+
+IMPORTANT:
+- The top-level `"required"` array MUST list:
+  ["task_id", "description", "problem_type", "input_type", "input_params", "output_type", "python_lambda_oracle", "examples"].
+
+Return ONLY a valid JSON Schema object for this type, with no extra commentary.
+

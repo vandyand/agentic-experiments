@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "properties": {
+    "maxResults": {
+      "type": "integer"
+    },
+    "max": {
+      "type": "integer"
+    },
+    "pageToken": {
+      "type": "string"
+    },
+    "q": {
+      "type": "string",
+      "description": "Gmail search query"
+    }
+  },
+  "additionalProperties": false
+}

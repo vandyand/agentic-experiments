@@ -1,0 +1,27 @@
+{
+  "title": "PaymentEventSummary",
+  "type": "object",
+  "properties": {
+    "payment_id": {
+      "type": "string"
+    },
+    "amount": {
+      "type": "number"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "amount",
+    "currency",
+    "payment_id",
+    "source"
+  ],
+  "additionalProperties": false,
+  "name": "PaymentEventSummary",
+  "strict": true
+}

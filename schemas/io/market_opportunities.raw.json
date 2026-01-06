@@ -1,0 +1,50 @@
+{
+  "type": "object",
+  "properties": {
+    "opportunities": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "target_customer": {
+            "type": "string"
+          },
+          "job_to_be_done": {
+            "type": "string"
+          },
+          "delivery_mode": {
+            "type": "string"
+          },
+          "evidence_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "summary",
+          "target_customer",
+          "job_to_be_done",
+          "delivery_mode",
+          "evidence_urls"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "opportunities"
+  ],
+  "additionalProperties": false
+}

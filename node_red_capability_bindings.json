@@ -1,0 +1,9 @@
+{
+  "send-invoice-email": {
+    "flow_name": "send-invoice-email-demo",
+    "description": "Example binding for a Node-RED flow that sends invoice emails via HTTP.",
+    "method": "POST",
+    "path": "/send-invoice-email", 
+    "timeout_ms": 5000
+  }
+}

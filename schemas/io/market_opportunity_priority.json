@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "properties": {
+    "priority_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "rationale": {
+      "type": "string",
+      "pattern": "^(?:[^.!?]*[.!?]){3,5}.*$"
+    }
+  },
+  "required": [
+    "priority_score",
+    "rationale"
+  ],
+  "additionalProperties": false,
+  "name": "generated_schema",
+  "strict": true
+}

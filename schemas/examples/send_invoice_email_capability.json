@@ -1,0 +1,23 @@
+{
+  "capability_id": "send-invoice-email",
+  "name": "Send Invoice Email",
+  "description": "Sends an invoice email to a customer via a Node-RED HTTP request node that calls an external email API.",
+  "tags": ["billing", "email"],
+  "input_schema": {
+    "$schema_ref": "schemas/io/send_invoice_email_input.json"
+  },
+  "output_schema": {
+    "$schema_ref": "schemas/io/send_invoice_email_output.json"
+  },
+  "effect_schemas": [
+    {
+      "kind": "email.send",
+      "summary_schema": {
+        "$schema_ref": "schemas/effects/email_send_effect_summary.json"
+      }
+    }
+  ],
+  "implementation": {
+    "kind": "node_red"
+  }
+}

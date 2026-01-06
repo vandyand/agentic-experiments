@@ -1,0 +1,28 @@
+{
+  "capability_id": "sklearn-fetch-doc-python",
+  "name": "Fetch sklearn Documentation (Python)",
+  "description": "Fetches the docstring and constructor signature for a sklearn estimator/transformer class.",
+  "tags": [
+    "sklearn",
+    "docs",
+    "introspection"
+  ],
+  "input_schema": {
+    "$schema_ref": "schemas/io/sklearn_fetch_doc_input.json"
+  },
+  "output_schema": {
+    "$schema_ref": "schemas/io/sklearn_fetch_doc_output.json"
+  },
+  "effect_schemas": [
+    {
+      "kind": "sklearn.docs",
+      "summary_schema": {
+        "$schema_ref": "schemas/effects/sklearn_doc_effect_summary.json"
+      }
+    }
+  ],
+  "implementation": {
+    "kind": "python_function"
+  }
+}
+

@@ -1,0 +1,24 @@
+{
+  "capability_id": "record-payment-event-python",
+  "name": "Record Payment Event (Python)",
+  "description": "Records a payment event into the local ledger for KPI and revenue tracking.",
+  "tags": ["billing", "payment", "revenue"],
+  "input_schema": {
+    "$schema_ref": "schemas/io/record_payment_event_input.json"
+  },
+  "output_schema": {
+    "$schema_ref": "schemas/io/record_payment_event_output.json"
+  },
+  "effect_schemas": [
+    {
+      "kind": "payment.record",
+      "summary_schema": {
+        "$schema_ref": "schemas/effects/payment_event_summary.json"
+      }
+    }
+  ],
+  "implementation": {
+    "kind": "python_function"
+  }
+}
+
