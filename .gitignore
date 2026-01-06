@@ -1,0 +1,28 @@
+.aider*
+
+# Local virtual environments & caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS / editor cruft
+.DS_Store
+.idea/
+.vscode/
+
+# Local data, logs, and run artifacts
+runs/
+automator/runs/
+data/
+*.log
+
+# Large external or vendored projects kept locally only
+aider/
+open-interpreter/
+local-interpreter/
+kagl/
+ghuntley/
+openai_json_schemas/
+x40_schemas/
+x41_evals/
