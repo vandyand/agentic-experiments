@@ -1,0 +1,23 @@
+{
+  "actions": [
+    {
+      "plugin": "plugin.core",
+      "action": "echo",
+      "version": "v1",
+      "rationale": "Basic echo functionality"
+    },
+    {
+      "plugin": "plugin.http",
+      "action": "post",
+      "version": "v1",
+      "rationale": "Send HTTP POST requests"
+    }
+  ],
+  "workflows": [
+    {
+      "name": "echo_post",
+      "goal": "Test echo and post functionality",
+      "rationale": "Basic workflow for testing purposes"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "workflow_id": "autobill-demo",
+  "name": "AutoBill Invoice + Reminder Demo",
+  "description": "Simple two-step workflow that sends an invoice email and then a payment reminder email using Python-backed capabilities.",
+  "steps": [
+    {
+      "step_id": "send_invoice",
+      "capability_id": "send-invoice-email-python",
+      "input": {
+        "to": "customer@example.com",
+        "invoice_id": "WF-INV-1",
+        "subject": "Your invoice WF-INV-1"
+      }
+    },
+    {
+      "step_id": "send_reminder",
+      "capability_id": "send-payment-reminder-email-python",
+      "input": {
+        "to": "customer@example.com",
+        "invoice_id": "WF-INV-1",
+        "subject": "Reminder: invoice WF-INV-1 is overdue"
+      }
+    }
+  ]
+}

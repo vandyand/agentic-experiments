@@ -1,0 +1,9 @@
+{
+  "model": "gpt-5.1-mini",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Generate a JSON schema for the following description. The output should be a valid JSON schema object, wrapped in a JSON code block (e.g., ```json\\n{...}\\n```).\\n\\nThe schema should have all property names in the \"required\" array. All objects in the schema need to have a \"additionalProperties\": false.\\n\\nDescription: \"Blog post metadata with title, author, tags (array of strings), published_at ISO date.\""
+    }
+  ]
+}

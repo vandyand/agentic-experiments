@@ -1,0 +1,53 @@
+nohup: ignoring input
+make: Entering directory '/home/kingjames/agents/ghuntley'
+Running full benchmark...
+[bench] Running 001_aider_edit -> aider edit
+[bench] 001_aider_edit rc=0 make_rc=2 duration=41.347s
+[bench] Running 002_oi_plan -> oi plan
+[bench] 002_oi_plan rc=0 make_rc=2 duration=6.349s
+[bench] Running 003_oi_do -> oi do
+[bench] 003_oi_do rc=0 make_rc=0 duration=126.417s
+[bench] Running 004_ops_ops -> ops ops
+[bench] 004_ops_ops rc=0 make_rc=2 duration=4.691s
+[bench] Running 005_oi_review -> oi review
+[bench] 005_oi_review rc=0 make_rc=2 duration=24.854s
+[bench] Running 006_oi_do -> oi do
+[bench] 006_oi_do rc=0 make_rc=2 duration=727.271s
+[bench] Running 007_oi_do -> oi do
+[bench] 007_oi_do rc=0 make_rc=2 duration=52.508s
+[bench] Running 008_oi_do -> oi do
+[bench] 008_oi_do rc=124 make_rc=None duration=948.647s
+[bench] Running 009_oi_plan -> oi plan
+[bench] 009_oi_plan rc=0 make_rc=2 duration=9.143s
+[bench] Running 010_oi_do -> oi do
+[bench] 010_oi_do rc=124 make_rc=None duration=953.718s
+[bench] Running 011_aider_edit -> aider edit
+[bench] 011_aider_edit rc=0 make_rc=2 duration=26.375s
+[bench] Running 012_oi_review -> oi review
+[bench] 012_oi_review rc=0 make_rc=2 duration=56.493s
+[bench] Running 013_oi_plan -> oi plan
+[bench] 013_oi_plan rc=0 make_rc=2 duration=16.222s
+[bench] Running 014_oi_do -> oi do
+[bench] 014_oi_do rc=0 make_rc=0 duration=468.381s
+[bench] Running 015_aider_edit -> aider edit
+[bench] 015_aider_edit rc=0 make_rc=0 duration=189.819s
+[bench] Running 016_oi_review -> oi review
+[bench] 016_oi_review rc=0 make_rc=2 duration=583.685s
+[bench] Running 017_oi_plan -> oi plan
+[bench] 017_oi_plan rc=0 make_rc=2 duration=39.197s
+[bench] Running 018_oi_do -> oi do
+[bench] 018_oi_do rc=0 make_rc=2 duration=226.673s
+[bench] Running 019_aider_edit -> aider edit
+[bench] 019_aider_edit rc=0 make_rc=0 duration=645.275s
+[bench] Running 020_oi_review -> oi review
+[bench] 020_oi_review rc=0 make_rc=2 duration=9.14s
+[bench] Running 021_oi_plan -> oi plan
+[bench] 021_oi_plan rc=0 make_rc=2 duration=447.581s
+[bench] Running 022_oi_do -> oi do
+[bench] 022_oi_do rc=124 make_rc=None duration=948.906s
+[bench] Running 023_aider_edit -> aider edit
+[bench] 023_aider_edit rc=0 make_rc=0 duration=223.585s
+[bench] Running 024_oi_review -> oi review
+[bench] 024_oi_review rc=0 make_rc=2 duration=7.473s
+[bench] Wrote /home/kingjames/agents/ghuntley/bench/results/summary_20251028-011756.csv and /home/kingjames/agents/ghuntley/bench/results/report_20251028-011756.md
+make: Leaving directory '/home/kingjames/agents/ghuntley'

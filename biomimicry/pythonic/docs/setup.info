@@ -1,0 +1,436 @@
+These are all pragmatic engineering questions. Let me break them down with specifics.
+
+***
+
+## 1. Reliably Generating Constraint-Only Test Tasks
+
+**The Challenge:** A Task Schemaon must emit **properties** (constraints) without solving them, and those properties must be unambiguous enough that you can auto-generate test cases.
+
+**The Solution: Constraint Template + Property Extraction**
+
+Instead of free-form generation, give the Task Schemaon a **structured template** to fill in:
+
+```json
+{
+  "task_name": "string",
+  "description": "string",
+  "problem_type": "string, enum: [sort, search, transform, math, graph, string]",
+  "input_spec": {
+    "type": "string, enum: [List[int], List[str], Dict, str, Tuple]",
+    "size_bounds": {"min": int, "max": int},
+    "element_constraints": "string, description of element properties"
+  },
+  "output_spec": {
+    "type": "string, enum: [List[int], List[str], Dict, str, int, bool]"
+  },
+  "properties": [
+    {
+      "name": "string",
+      "description": "string",
+      "python_check": "string, a one-liner lambda or function that returns bool"
+    }
+  ],
+  "compute_constraints": {
+    "max_input_length": int,
+    "time_budget_ms": int,
+    "memory_budget_mb": int
+  }
+}
+```
+
+**Example Task Generated:**
+```json
+{
+  "problem_type": "sort",
+  "input_spec": {
+    "type": "List[int]",
+    "size_bounds": {"min": 1, "max": 10000},
+    "element_constraints": "integers between -1000 and 1000"
+  },
+  "output_spec": {"type": "List[int]"},
+  "properties": [
+    {
+      "name": "is_sorted",
+      "description": "output list is in ascending order",
+      "python_check": "lambda result: all(result[i] <= result[i+1] for i in range(len(result)-1))"
+    },
+    {
+      "name": "same_elements",
+      "description": "output has same elements as input",
+      "python_check": "lambda result, input_list: sorted(result) == sorted(input_list)"
+    }
+  ],
+  "compute_constraints": {
+    "max_input_length": 10000,
+    "time_budget_ms": 100,
+    "memory_budget_mb": 256
+  }
+}
+```
+
+**Task Schemaon Prompt:**
+```
+You are a task generator. Output a task in JSON format with:
+- problem_type: choose from [sort, search, transform, math, graph, string]
+- input_spec: describe the input shape and constraints
+- properties: list 2-4 properties the solution must satisfy
+- For each property, provide a python_check lambda that validates it
+
+Make the task non-trivial but solvable in the compute budget.
+Do NOT try to solve it yourself. Only specify constraints.
+
+Output ONLY valid JSON.
+```
+
+**Judge's Test Generation:**
+```python
+def generate_tests_from_task(task: Dict, num_tests: int = 50) -> List[Dict]:
+    """Auto-generate test cases from constraint spec."""
+    tests = []
+    
+    for _ in range(num_tests):
+        # Generate random input matching input_spec
+        input_data = generate_random_input(
+            task["input_spec"]["type"],
+            task["input_spec"]["size_bounds"],
+            task["input_spec"]["element_constraints"]
+        )
+        
+        # We don't know the output, but we know how to verify it
+        tests.append({
+            "input": input_data,
+            "properties": task["properties"]  # Pass property checkers, not expected output
+        })
+    
+    return tests
+
+def check_solution(candidate_code: str, test: Dict, time_limit_ms: int) -> bool:
+    """Run candidate and check all properties."""
+    try:
+        result = run_with_timeout(
+            lambda: eval(candidate_code)(test["input"]),
+            timeout_ms=time_limit_ms
+        )
+        
+        for prop in test["properties"]:
+            check_fn = eval(prop["python_check"])
+            # Pass both result and input (in case property needs context)
+            if not check_fn(result, test["input"]):
+                return False
+        
+        return True
+    except Exception:
+        return False
+```
+
+**Key benefit:** You never need to know what the correct answer is. You just validate properties.
+
+***
+
+## 2. Reliably Generating Valid Python Functions
+
+**The Challenge:** LLMs sometimes generate syntactically invalid Python or overly complex code.
+
+**The Solution: Scaffolded Code Generation + Grammar Constraints**
+
+Use **OpenAI's Structured Outputs** (JSON mode) with a strict schema, combined with **Python AST validation**:
+
+```python
+SOLVER_OUTPUT_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "function_name": {
+            "type": "string",
+            "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"  # Valid Python identifier
+        },
+        "function_code": {
+            "type": "string",
+            "description": "Complete, syntactically valid Python function"
+        },
+        "explanation": {
+            "type": "string"
+        },
+        "complexity_estimate": {
+            "type": "string",
+            "enum": ["O(1)", "O(n)", "O(n log n)", "O(n^2)", "O(n^3)", "O(2^n)"]
+        }
+    },
+    "required": ["function_name", "function_code"]
+}
+
+def validate_python_syntax(code: str) -> Tuple[bool, str]:
+    """Validate that code is syntactically correct Python."""
+    try:
+        ast.parse(code)
+        return True, ""
+    except SyntaxError as e:
+        return False, str(e)
+
+def generate_solver_code(task: Dict, solver_prompt: str) -> Dict:
+    """Call Solver Schemaon with strict schema."""
+    response = openai_client.beta.messages.create(
+        model="gpt-5-nano",
+        max_tokens=2048,
+        temperature=0.7,
+        system=solver_prompt,
+        user=f"""Task: {task['description']}
+Input: {task['input_spec']}
+Output: {task['output_spec']}
+Constraints:
+{json.dumps(task['properties'], indent=2)}
+
+Compute Budget: {task['compute_constraints']['time_budget_ms']}ms, {task['compute_constraints']['memory_budget_mb']}MB
+
+Write a Python function `solve(input_data)` that satisfies all properties.
+Respond in JSON format.""",
+        betas=["interleaved-thinking-2025-05-14"],  # reasoning trace
+        response_format={
+            "type": "json_schema",
+            "json_schema": {
+                "name": "solver_response",
+                "schema": SOLVER_OUTPUT_SCHEMA,
+                "strict": True
+            }
+        }
+    )
+    
+    output = json.loads(response.content[0].text)
+    
+    # Validate syntax
+    is_valid, error = validate_python_syntax(output["function_code"])
+    if not is_valid:
+        output["syntax_error"] = error
+        output["valid"] = False
+    else:
+        output["valid"] = True
+    
+    return output
+```
+
+**Solver Prompt (with scaffolding):**
+```
+You are an expert Python programmer solving constraint-satisfaction problems.
+
+TASK: {task_description}
+
+CONSTRAINTS (all must be satisfied):
+{constraints}
+
+COMPUTE BUDGET: {time_budget}ms, {memory_budget}MB
+
+APPROACH:
+1. Think about the algorithm needed (complexity analysis).
+2. Write clean, efficient code.
+3. Handle edge cases (empty input, single element, etc.).
+4. Avoid recursion depth issues if input can be large.
+
+RESPONSE FORMAT (JSON):
+{{
+  "function_name": "solve",
+  "function_code": "def solve(input_data):\n    # Your code here",
+  "explanation": "Brief explanation of approach",
+  "complexity_estimate": "O(n log n)"
+}}
+```
+
+***
+
+## 3. Python Package Imports & Sandboxing
+
+**The Problem:** Full venvs per Schemaon is messy. Full Docker per function is overkill.
+
+**The Solution: Restricted Sandbox + Pre-Approved Imports**
+
+### Option A: **Restricted `eval()` Sandbox** (Recommended for this project)
+
+```python
+import sys
+import io
+import signal
+from contextlib import redirect_stdout, redirect_stderr
+
+ALLOWED_MODULES = {
+    "math": True,
+    "collections": True,
+    "itertools": True,
+    "functools": True,
+    "bisect": True,
+    "heapq": True,
+    # NO: requests, os, sys, subprocess, etc.
+}
+
+def run_solver_with_timeout(code: str, input_data: Any, timeout_ms: int = 1000):
+    """
+    Execute candidate code in restricted sandbox.
+    """
+    
+    # 1. Pre-parse to check for forbidden imports
+    tree = ast.parse(code)
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                if alias.name not in ALLOWED_MODULES:
+                    raise ValueError(f"Import '{alias.name}' not allowed")
+        elif isinstance(node, ast.ImportFrom):
+            if node.module not in ALLOWED_MODULES:
+                raise ValueError(f"Import from '{node.module}' not allowed")
+    
+    # 2. Create restricted globals
+    restricted_globals = {
+        "__builtins__": {
+            "abs": abs,
+            "len": len,
+            "range": range,
+            "int": int,
+            "str": str,
+            "list": list,
+            "dict": dict,
+            "set": set,
+            "tuple": tuple,
+            "zip": zip,
+            "enumerate": enumerate,
+            "sorted": sorted,
+            "reversed": reversed,
+            "sum": sum,
+            "min": min,
+            "max": max,
+            "any": any,
+            "all": all,
+            # NO: open, exec, eval, __import__, etc.
+        },
+        "math": __import__("math"),
+        "collections": __import__("collections"),
+        "itertools": __import__("itertools"),
+        "functools": __import__("functools"),
+        "bisect": __import__("bisect"),
+        "heapq": __import__("heapq"),
+    }
+    
+    # 3. Execute with timeout
+    def execute():
+        exec(code, restricted_globals)
+        fn = restricted_globals["solve"]
+        return fn(input_data)
+    
+    try:
+        # Use signal alarm (Unix) or threading timeout (cross-platform)
+        result = timeout_call(execute, timeout_ms=timeout_ms)
+        return result
+    except TimeoutError:
+        return None
+    except Exception as e:
+        return None
+```
+
+**Why this works:**
+- No subprocess overhead (fast).
+- No networking, file I/O, or OS access (safe).
+- Standard library math/collections still available (useful).
+- Can run 100s of candidates in parallel threads without resource explosion.
+
+### Option B: **Pyodide / WASM Sandbox** (If you want more isolation)
+
+If you want true isolation without Docker overhead, use **Pyodide** (Python compiled to WebAssembly):
+
+```python
+import pyodide
+
+async def run_in_wasm_sandbox(code: str, input_data: Any):
+    """Run in isolated WASM environment."""
+    result = await pyodide.eval_code(f"""
+def solve(input_data):
+    {code}
+solve({repr(input_data)})
+""")
+    return result
+```
+
+**Trade-off:** Slower, more overhead, but bulletproof isolation.
+
+### Option C: **Container Pooling** (If you really need full isolation)
+
+If you absolutely need pip installs, use a **container pool** (not one per function):
+
+```python
+from docker import DockerClient
+
+class ContainerPool:
+    def __init__(self, num_workers=4):
+        self.client = DockerClient()
+        self.workers = [
+            self.client.containers.run(
+                "python:3.11-slim",
+                "python -c 'import sys; exec(sys.stdin.read())'",
+                detach=True,
+                stdin_open=True,
+                volumes={"/tmp": {"bind": "/tmp", "mode": "rw"}}
+            )
+            for _ in range(num_workers)
+        ]
+    
+    def execute(self, code: str, input_data: Any, timeout_ms: int):
+        worker = self.workers[random.randint(0, len(self.workers)-1)]
+        # Execute in container...
+```
+
+**My recommendation:** **Start with Option A (restricted eval).** It's fast, pragmatic, and 99% of the algorithm primitives you need (math, sorting, graph algorithms) are available in the allowed stdlib. Only move to B or C if you hit a genuine limitation.
+
+***
+
+## 4. Context-Free Grammar (CFG) Constraints
+
+**Yes, use them.**
+
+OpenAI's structured outputs support **JSON Schemas**, which implicitly constrain the grammar. But you can be more explicit with **BNF / EBNF**:
+
+```python
+# Define valid Python function structure as BNF
+PYTHON_FUNCTION_GRAMMAR = """
+function := "def solve(input_data):" NEWLINE INDENT body DEDENT
+body := (statement NEWLINE)+ RETURN_STMT
+statement := assignment | if_stmt | for_loop | function_call
+assignment := identifier "=" expression
+expression := identifier | literal | function_call | operator_expr
+literal := number | string | list_literal
+"""
+
+# Convert to JSON Schema constraint
+# (or use guidance.py to enforce during generation)
+```
+
+**Practical approach:** Use **`guidance.py`** (open-source library) or **OpenAI's `logit_bias`** to steer generation toward valid Python:
+
+```python
+from guidance import models, gen
+
+@models.openai("gpt-5-nano")
+def generate_function_with_grammar(task_spec):
+    """Generate Python function respecting grammar."""
+    
+    return f"""
+Task: {task_spec}
+
+def solve(input_data):
+{{gen('function_body', max_tokens=500, stop=['\\n\\ndef ', '\\nclass ']}}
+    return result
+"""
+```
+
+This forces the LLM to stay within valid Python syntax during generation, reducing invalid outputs downstream.
+
+***
+
+## Summary & Recommendation
+
+| Step | Best Approach |
+|------|---------------|
+| **Task Generation** | Constraint Template + Property Lambdas (not free-form) |
+| **Solver Code Gen** | Structured Outputs (JSON Schema) + AST Validation |
+| **Imports / Packages** | Restricted eval() sandbox with whitelist (math, collections, itertools, etc.) |
+| **Compute Isolation** | Signal-based timeouts + memory limits (no containers needed initially) |
+| **Grammar Constraints** | OpenAI JSON Schema + optional guidance.py for steering |
+
+This stack is **pragmatic, reliable, and fast**. You avoid Docker overhead, subprocess thrashing, and venv management while maintaining correctness and safety.
+
+[1](https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/513297/c1d21351-ae0f-415d-ab19-2d4afca66bdf/paste.txt)
+[2](https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/513297/183289c2-b757-4b2d-a677-ac02d4793368/paste.txt)

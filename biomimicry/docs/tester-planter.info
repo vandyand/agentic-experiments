@@ -1,0 +1,986 @@
+Here's what our implementation developer agent came back with. My one concern is that it doesn't use a constraint-only example in the demo, but rather an example where the teacher comes up with the solution (which is basically the verification oracle). Thoughts? Why do we continually fall back into this Reference-solution task types and not the Constraint-only tasks? Is this an issue worth addressing? We've discussed this many times already and I still feel like we're missing the point here. ```Listed, read 1 directory, 1 file
+Listed /home/kingjames/agents/schemas/biomimicry
+Read pythonic/ROADMAP.md lines 153-212
+
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ ...s/biomimicry/pythonic_task_spec_lite.prompt.txt +60 │
+│ │
+│ + Create a JSON Schema for an object named `PythonicTaskSpecLite`. │
+│ │
+│ + This schema will be used as an OpenAI `json_schema` response_format in STRICT mode. │
+│ + It must therefore obey these constraints: │
+│ + - ALL properties must be explicitly enumerated. │
+│ + - Nested objects must have `"additionalProperties": false`. │
+│ + - The top-level `"required"` array must include EVERY key in `"properties"`. │
+│ + │
+│ + The object describes a Pythonic computational task with a simple, hydrator-friendly shape: │
+│ + │
+│ + Top-level object: │
+│ + - `type`: "object" │
+│ … truncated (49 more lines) · ctrl+r to review │
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+$ bash openai_json_schemas/openai_gen_vetted_schema.sh --message "$(cat
+schemas/biomimicry/pythonic_task_spec_lite.prompt.txt)" --gen-model gpt-5.1-mini >
+schemas/biomimicry/pythonic_task_spec_lite.schema.json exit 1 • 1.4s in /home/kingjames/agents
+Error: generator script failed
+ERROR: Responses API returned empty text for schema.
+… truncated (11 more lines) · ctrl+o to expand
+
+⬢ Read ...openai_json_schemas/openai_gen_vetted_schema.py lines 19-58
+
+$ bash openai_json_schemas/openai_gen_vetted_schema.sh --message "$(cat
+schemas/biomimicry/pythonic_task_spec_lite.prompt.txt)" --gen-model gpt-5.1 >
+schemas/biomimicry/pythonic_task_spec_lite.schema.json exit 1 • 17s in /home/kingjames/agents
+Error: unable to generate a schema accepted by the validator after 3 attempts
+
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ .../biomimicry/pythonic_task_spec_lite.schema.json +123 │
+│ │
+│ + { │
+│ + "type": "object", │
+│ + "title": "PythonicTaskSpecLite", │
+│ + "additionalProperties": false, │
+│ + "properties": { │
+│ + "task_id": { │
+│ + "type": "string", │
+│ + "description": "Opaque identifier for this task." │
+│ + }, │
+│ + "description": { │
+│ + "type": "string", │
+│ + "description": "Free-form natural language description of the problem." │
+│ … truncated (112 more lines) · ctrl+r to review │
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ pythonic/tasks_lite.py +153 │
+│ │
+│ + """Lite, hydrator-friendly task spec for LLM I/O. │
+│ │
+│ + `TaskSpecLite` is a rigid, JSON-schema-friendly representation used as │
+│ + the response_format for Task Schemaons. It is converted into the richer │
+│ + runtime `TaskSpec` used elsewhere in the pythonic layer. │
+│ + """ │
+│ + │
+│ + from __future__ import annotations │
+│ + │
+│ + from dataclasses import dataclass, asdict │
+│ + import json │
+│ + from typing import Any, Dict, List │
+│ … truncated (142 more lines) · ctrl+r to review │
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ pythonic/schemaons.py +5 -3 │
+│ │
+│ │
+│ from ..schemaon import Schemaon │
+│ - from .tasks import TaskSpec, load_task_spec_schema │
+│ + from .tasks import TaskSpec │
+│ + from .tasks_lite import TaskSpecLite, load_task_spec_lite_schema │
+│ from .solvers import load_solver_output_schema │
+│ │
+│ ... │
+│ │
+│ input_schema = PYTHONIC_TASK_REQUEST_SCHEMA │
+│ - output_schema = load_task_spec_schema() │
+│ + output_schema = load_task_spec_lite_schema() │
+│ … truncated (10 more lines) · ctrl+r to review │
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+$ python3 - << 'EOF'
+from biomimicry.pythonic.schemaons import TaskSchemaon
+
+schemaon = TaskSchemaon.create()
+
+instruction = 'Generate a challenging but solvable Python list-processing problem with a clear python_lambda oracle. Avoid
+trivial sorting.'
+
+try:
+spec = schemaon.generate_task(instruction)
+print('Generated TaskSpec:')
+print(spec.to_dict())
+except Exception as e:
+print('Error during TaskSchemaon.generate_task:', e)
+EOF 913ms in /home/kingjames/agents
+Error during TaskSchemaon.generate_task: OpenAI JSON hydration failed after retries: openai_json_of_schema.sh failed
+(rc=1).
+STDOUT:
+… truncated (5 more lines) · ctrl+o to expand
+
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ .../biomimicry/pythonic_task_spec_lite.schema.json +6 -2 │
+│ │
+│ "additionalProperties": false, │
+│ "properties": { │
+│ - "input": {}, │
+│ - "output": {} │
+│ + "input": { │
+│ + "description": "Example input value for the task." │
+│ + }, │
+│ + "output": { │
+│ + "description": "Expected output value for the task." │
+│ + } │
+│ }, │
+│ "required": [ │
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+$ python3 - << 'EOF'
+from biomimicry.pythonic.schemaons import TaskSchemaon
+
+schemaon = TaskSchemaon.create()
+
+instruction = 'Generate a challenging but solvable Python list-processing problem with a clear python_lambda oracle. Avoid
+trivial sorting.'
+
+try:
+spec = schemaon.generate_task(instruction)
+print('Generated TaskSpec:')
+print(spec.to_dict())
+except Exception as e:
+print('Error during TaskSchemaon.generate_task:', e)
+EOF 873ms in /home/kingjames/agents
+Error during TaskSchemaon.generate_task: OpenAI JSON hydration failed after retries: openai_json_of_schema.sh failed
+(rc=1).
+STDOUT:
+… truncated (5 more lines) · ctrl+o to expand
+
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ .../biomimicry/pythonic_task_spec_lite.schema.json +4 -2 │
+│ │
+│ "properties": { │
+│ "input": { │
+│ - "description": "Example input value for the task." │
+│ + "type": "string", │
+│ + "description": "Example input value for the task, serialized as JSON or Python literal in string form." │
+│ }, │
+│ "output": { │
+│ - "description": "Expected output value for the task." │
+│ + "type": "string", │
+│ + "description": "Expected output value for the task, serialized as JSON or Python literal in string form." │
+│ } │
+│ }, │
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+$ python3 - << 'EOF'
+from biomimicry.pythonic.schemaons import TaskSchemaon
+
+schemaon = TaskSchemaon.create()
+
+instruction = 'Generate a challenging but solvable Python list-processing problem with a clear python_lambda oracle. Avoid
+trivial sorting.'
+
+try:
+spec = schemaon.generate_task(instruction)
+print('Generated TaskSpec:')
+print(spec.to_dict())
+except Exception as e:
+print('Error during TaskSchemaon.generate_task:', e)
+EOF 25s in /home/kingjames/agents
+Generated TaskSpec:
+{'task_id': 'distinct_subarray_sums_count', 'description': 'Given a list of integers, compute the number of distinct sums
+obtainable from contiguous subarrays of the input list. A subarray is any consecutive segment; collect the sums of all
+subarrays and return the count of unique sums.', 'input_shape': {'type': 'List[int]', 'min_size': 1, 'max_size': 50,
+'min_value': -1000000, 'max_value': 1000000}, 'output_shape': {'type': 'int'}, 'verification_oracle': {'type':
+'python_lambda', 'python_lambda': 'lambda result, inp: len({sum(inp[i:j]) for i in range(len(inp)) for j in range(i+1,
+len(inp)+1)}) == result', 'executable_spec': None, 'equivalence_class': None, 'statistical_test': None}, 'examples':
+[{'input': '[1, 2, 3]', 'output': '5'}, {'input': '[-1, 2, -3, 4]', 'output': '7'}]}
+… truncated (1 more line) · ctrl+o to expand
+
+
+What we learned and what’s now working
+
+• Root cause of earlier failures:
+
+The strict OpenAI hydrator rejected our original PythonicTaskSpec schema (and then our early Lite attempts) because:
+• Nested objects didn’t have type and additionalProperties: false on all properties.
+• Some required sets didn’t match expectations.
+• Example fields (input, output) were untyped, which the validator rejected.
+• TaskSpecLite tranche implemented:
+• Added a new LLM-facing schema: schemas/biomimicry/pythonic_task_spec_lite.schema.json with:
+• Fully enumerated, flat properties like:
+• task_id, description, problem_type, input_type, output_type,
+• input_min_length, input_max_length, input_min_value, input_max_value,
+• input_max_str_len, input_min_rows, input_max_rows, input_min_cols, input_max_cols,
+• python_lambda_oracle,
+• examples as an array of objects {input: string, output: string} with additionalProperties: false.
+• Top-level additionalProperties: false and required including every property key.
+• Implemented TaskSpecLite in pythonic/tasks_lite.py plus:
+• load_task_spec_lite_schema()
+• TaskSpecLite.from_dict(...)
+• TaskSpecLite.to_task_spec() that maps:
+• input_type + numeric params → internal input_shape (using the types your generator registry understands: List[int],
+List[str], matrix[int], str, int).
+• output_type → internal output_shape.
+• python_lambda_oracle → VerificationOracle(type="python_lambda", python_lambda=...).
+• TaskSchemaon now uses the Lite schema and converts to full TaskSpec:
+• Updated TaskSchemaon.create(...) to set:
+• input_schema = PYTHONIC_TASK_REQUEST_SCHEMA (small request object with instruction),
+• output_schema = load_task_spec_lite_schema() (the new strict Lite schema).
+• Updated generate_task(...) to:
+• Call self.inner.process({"instruction": instruction}),
+• Parse with TaskSpecLite.from_dict(...),
+• Convert to the rich TaskSpec via lite.to_task_spec().
+• LLM-based task generation is working:
+• After fixing the Lite schema (especially the examples.items.properties.input/output types), a direct test:
+
+
+schemaon = TaskSchemaon.create()
+spec = schemaon.generate_task(
+"Generate a challenging but solvable Python list-processing problem..."
+)
+
+produced a valid TaskSpec like:
+
+{
+'task_id': 'distinct_subarray_sums_count',
+'description': 'Given a list of integers, compute the number of distinct sums obtainable from contiguous subarrays...',
+'input_shape': {
+'type': 'List[int]',
+'min_size': 1,
+'max_size': 50,
+'min_value': -1000000,
+'max_value': 1000000
+},
+'output_shape': {'type': 'int'},
+'verification_oracle': {
+'type': 'python_lambda',
+'python_lambda': 'lambda result, inp: len({sum(inp[i:j]) for i in range(len(inp)) for j in range(i+1, len(inp)+1)}) ==
+result',
+...
+},
+'examples': [
+{'input': '[1, 2, 3]', 'output': '5'},
+{'input': '[-1, 2, -3, 4]', 'output': '7'}
+]
+}
+
+• This confirms the full LLM → Lite JSON → TaskSpec pipeline works under the strict hydrator.
+
+
+How tasks are now created and mutated
+
+• Seed tasks in demos are still hand-written TaskSpecs (e.g., eco_sort), but:
+• The ecosystem’s evolve_once can now:
+• Use TaskSchemaon to generate new tasks via the Lite schema.
+• Fall back to deterministic mutation (e.g., bump max_size + “(harder variant)”) if the LLM call fails.
+• Task evolution:
+• Each evolution step:
+• Chooses a source task based on task fitness (prefers fitness near 0.5).
+• Tries LLM-based mutation via TaskSchemaon.generate_task(...).
+• If that fails, applies deterministic mutation.
+• Adds the variant to eco.tasks and, when there are >2 tasks, culls a less “interesting” one.
+
+
+Why this setup is a good fit for your goals
+
+• Tranche design:
+• LLM sees a rigid, simple Lite schema it can reliably satisfy.
+• Your ecosystem and sandbox operate on rich TaskSpec objects with:
+• Arbitrary input_shape dicts,
+• Verification oracles,
+• Integrated input generators.
+• Open-endedness with control:
+• LLM can propose diverse problems (as shown by the “distinct_subarray_sums_count” example) while still giving:
+• Concrete input ranges,
+• A property-based oracle,
+• Examples (even if serialized as strings).
+• Robustness:
+• Deterministic mutation remains a backstop.
+• Oracle AST validation and sandboxing keep evaluation safe.
+
+If you’d like, next steps could be:
+• Adding a small demo that:
+• Calls TaskSchemaon.generate_task a few times,
+• Runs generated tasks through your solver/fitness pipeline to see distribution of difficulties.
+• Or implementing the “assert-based test” task generator as a secondary Schemaon, which can coexist nicely with the
+Lite-based approach you now have working.```
+2 steps completed
+You've identified the fundamental issue and you're right to keep pushing on it. Let me name what's happening and why we keep sliding back into the wrong pattern.
+
+The Core Problem: Reference Solutions vs. Constraints
+What We Should Be Doing (Constraint-Only)
+python
+# CORRECT: Task spec that doesn't know the answer
+oracle = VerificationOracle(
+    type="python_lambda",
+    python_lambda="lambda result, inp: len(result) == len(set(inp))"
+    # This checks a PROPERTY of correctness without knowing the solution
+)
+
+task = TaskSpec(
+    description="Remove duplicates from a list",
+    input_shape={"type": "List[int]", ...},
+    output_shape={"type": "List[int]"},
+    verification_oracle=oracle
+    # No examples like [1,2,1] -> [1,2]
+)
+The oracle is checking: "Does the output have exactly as many elements as the input has unique elements?"
+
+A solver could:
+
+Return list(set(inp)) (fast, loses order)
+
+Return [x for seen := set() if not (x in seen or seen.add(x))] (preserves order)
+
+Return sorted deduplicated list
+
+All pass the oracle.
+
+What We Keep Falling Into (Reference Solution)
+python
+# WRONG: Task that *assumes* a specific correct solution
+oracle = VerificationOracle(
+    type="python_lambda",
+    python_lambda="lambda result, inp: result == sorted(set(inp))"
+    # This is checking: "Did you output sorted unique elements?"
+    # This is a REFERENCE SOLUTION, not a constraint
+)
+
+examples = [
+    {"input": "[1, 2, 1]", "output": "[1, 2]"},  # Commits to one answer
+]
+Now there's only one right way to solve it. The oracle is the solution.
+
+Why We Keep Falling Back: Three Structural Reasons
+1. LLMs naturally think in reference solutions
+When you ask an LLM:
+
+"Generate a Python problem"
+
+It thinks:
+
+I need a problem
+
+I need the answer
+
+I'll write both
+
+The "answer" is the most natural thing for an LLM to produce. Constraints are abstract. Reference solutions are concrete.
+
+The TaskSchemaon system is asking the LLM for a constraint oracle, but the LLM's training pushes it toward embedding a solution. Look at what it generated:
+
+python
+'python_lambda': 'lambda result, inp: len({sum(inp[i:j]) for i in range(len(inp)) for j in range(i+1, len(inp)+1)}) == result'
+This is actually checking: "Is the result equal to the count of distinct subarray sums?" That's a property check, not a reference solution. But this works because it's a counting problem. For other problem types, the oracle slips toward being a solution.
+
+2. The TaskSchemaon prompt is ambiguous
+The prompt likely says something like:
+
+"Generate a task. Include a python_lambda that validates correctness."
+
+"Validates correctness" is ambiguous. To an LLM:
+
+"Validate" = "check if it matches the right answer"
+
+"Right answer" = "what I, the solution generator, would write"
+
+It should say:
+
+"Generate a task. Include a python_lambda that checks a PROPERTY or CONSTRAINT, not a reference solution. The oracle must NOT assume there is only one correct answer. For example, if the task is 'sort a list', the oracle should be lambda result, inp: result == sorted(inp) is WRONG. Instead, use: lambda result, inp: all(result[i] <= result[i+1] for i in range(len(result)-1)) and sorted(result) == sorted(inp) which checks that it's sorted AND has the same elements, but doesn't prescribe the algorithm."
+
+This is a step in the right direction, but still weak.
+
+3. Evolving tasks pushes toward reference solutions
+When you mutate tasks, the most natural mutations are:
+
+Bump input size
+
+Change the problem description slightly
+
+Include different example outputs
+
+But none of these force the oracle to remain constraint-only. It's easy to accidentally evolve toward reference solutions.
+
+Why This Matters for Your System
+Reference-solution oracles break the core promise of your evolutionary system:
+
+Property	Constraint-Only	Reference-Solution
+Solver diversity	High (many correct implementations)	Low (one algorithm forced)
+Search space	Large (exploration)	Narrow (memorization)
+Evolutionary pressure	Solvers must be creative	Solvers regress to rote copying
+Fitness signal	Rich (pass/fail on properties)	Sparse (pass only if matches oracle)
+Transfer learning	Solvers learn principles	Solvers learn specific solutions
+If your oracles are reference solutions, your Schemaons are basically:
+
+TaskSchemaon: "Write a problem and its answer"
+
+SolverSchemaon: "Memorize this answer"
+
+That's not evolution. That's curriculum learning for rote memorization.
+
+How to Fix This: Structural Changes
+1. Redesign the TaskSchemaon Prompt (Immediate)
+Replace the current prompt with one that:
+
+Explicitly forbids reference solutions
+
+Gives constraint-only examples
+
+Requires explanations
+
+Example new prompt:
+
+text
+You are generating a computational problem for an evolving AI system.
+
+CRITICAL CONSTRAINT: Your python_lambda oracle must be CONSTRAINT-ONLY.
+It must NOT encode a specific algorithm or reference solution.
+
+WRONG (reference solution):
+- lambda result, inp: result == sorted(inp)  # Only one answer
+- lambda result, inp: result == list(reversed(inp))  # Only one answer
+
+CORRECT (constraint-only):
+- lambda result, inp: len(result) == len(inp) and all(result[i] <= result[i+1] for i in range(len(result)-1))
+  # Checks: is sorted and has same length (multiple sorting algorithms pass)
+  
+- lambda result, inp: set(result) == set(inp) and len(result) == len(inp)
+  # Checks: same elements as input (many orderings are valid)
+
+Generate a task with:
+1. A clear natural-language description
+2. Input/output types
+3. A python_lambda that checks a mathematical property or constraint
+4. At least 2 diverse examples that satisfy the constraint but use different strategies
+
+Explain your oracle: why does it check a property rather than embed a solution?
+2. Add Oracle Type Classification (Medium term)
+Extend TaskSpecLite to include:
+
+json
+{
+  "oracle_type": "enum: [constraint_only, equivalence_class, statistical_test]",
+  "oracle_type_justification": "string explaining why this is constraint-only"
+}
+Then in code, reject any oracle where the LLM couldn't justify it as constraint-only.
+
+3. Add an Oracle Validator Step (Medium term)
+Before accepting a TaskSpecLite → TaskSpec conversion:
+
+python
+def validate_oracle_is_constraint_only(oracle_src: str) -> bool:
+    """
+    Heuristic check: Does this oracle look like it encodes a solution?
+    
+    Red flags:
+    - Direct equality with a specific value: == some_literal
+    - Hardcoded function names: == sorted(...), == reversed(...), == set(...)
+    - Referential patterns: result == reference_solution(inp)
+    """
+    # Use AST + pattern matching to detect suspicious oracles
+    # This is a heuristic, not perfect, but catches obvious reference solutions
+4. Mutate Oracle Properties, Not Reference Solutions (Longer term)
+Instead of:
+
+"Generate a new task description"
+
+Do:
+
+"Keep the constraint, but change the input distribution"
+
+"Strengthen the constraint (add another property)"
+
+"Weaken the constraint (generalize it)"
+
+Example:
+
+python
+# Original task
+old_oracle = "lambda result, inp: sorted(result) == sorted(inp) and len(result) == len(inp)"
+# This is constraint-only: "result has same elements as input, in any order"
+
+# Mutation: Strengthen the constraint
+new_oracle = "lambda result, inp: (sorted(result) == sorted(inp) and " \
+             "len(result) == len(inp) and " \
+             "all(result[i] <= result[i+1] for i in range(len(result)-1)))"
+# Now: "result is sorted AND has same elements"
+Why the Current Agent Keeps Doing This
+Looking at the generated task:
+
+python
+'python_lambda': 'lambda result, inp: len({sum(inp[i:j]) for i in range(len(inp)) for j in range(i+1, len(inp)+1)}) == result'
+This is actually good! It's checking: "Is the result equal to the count of distinct subarray sums?"
+
+But notice:
+
+For subarray sum counting, there's only one correct count.
+
+So even though the oracle looks constraint-y, it's actually encoding the solution.
+
+The LLM got lucky because this problem has an inherently unique answer. But for problems like "sort," "reverse," "shuffle," "deduplicate," etc., the same LLM behavior produces reference solutions.
+
+Recommended Action Plan
+Phase 0: Fix TaskSchemaon Prompt (1 hour)
+python
+# In pythonic/schemaons.py, update the system prompt for TaskSchemaon:
+
+TASK_SCHEMAON_SYSTEM_PROMPT = """
+You are an expert problem designer for an AI system that solves Python algorithmic tasks.
+
+CRITICAL: You must generate CONSTRAINT-ONLY problems. Your oracle must check properties 
+of correctness, NOT encode a reference solution.
+
+...
+"""
+
+# Add a post-processing validation in generate_task():
+def _validate_oracle_is_constraint_only(oracle_str: str, description: str) -> bool:
+    """Basic heuristic checks."""
+    # Reject if oracle compares to hardcoded values
+    # Reject if oracle calls sorted/reversed/set on the result directly
+    # etc.
+    return not _looks_like_reference_solution(oracle_str)
+Phase 1: Explicit Oracle Type Field (2 hours)
+Extend TaskSpecLite with oracle_type and oracle_justification. Require the LLM to explain why it's constraint-only.
+
+Phase 2: Mutation Operators on Constraints (4 hours)
+Instead of just generating new tasks, implement:
+
+mutate_oracle_strengthen: Add an additional constraint
+
+mutate_oracle_weaken: Generalize a constraint
+
+mutate_input_distribution: Keep oracle, change input ranges
+
+Phase 3: Long-term Monitoring (Ongoing)
+Log every task generated:
+
+text
+{
+  "task_id": "...",
+  "is_constraint_only": True/False,
+  "oracle_passes_validator": True/False,
+  "generation_method": "llm_generation" / "llm_mutation" / "deterministic_mutation"
+}
+Track over evolutionary time: Are most tasks constraint-only or reference-solution?
+
+The Deeper Truth
+You're right that we keep sliding back. The reason is:
+
+The LLM's natural prior is to generate solutions, not constraints.
+
+This is actually correct behavior for the LLM—it's been trained to be helpful by providing complete, correct answers. We're asking it to do something harder: generate incomplete specifications that allow multiple solutions.
+
+The fix isn't "better prompting" alone (though that helps). The fix is:
+
+Make the constraint-only requirement explicit and checkable (validation step)
+
+Reward constraint-only tasks in fitness (if a task produces diverse solver solutions, it's better)
+
+Evolve toward constraint-only via task mutation (mutations that preserve/strengthen constraints)
+
+You should add this as a formal goal in your ecosystem:
+
+python
+# In PythonicEcosystem or PythonicFitnessEvaluator:
+
+def compute_task_fitness(task: TaskSpec, solver_results: List[Tuple[str, float]]) -> float:
+    """
+    Task fitness = how good of a task it is (not how hard it is).
+    
+    Factors:
+    - Diversity of solver code (solver_diversity_score)
+    - Mix of fitness results (not all 0, not all 1)
+    - Oracle passes constraint-only validator
+    
+    Return higher fitness if multiple different solvers pass with different implementations.
+    Return lower fitness if only one "obvious" solution passes.
+    """
+This way, TaskSchemaon learns that constraint-only tasks are preferred.
+
+Bottom line: You're absolutely right. This is worth addressing now, not later. The issue is structural—we need explicit validation + fitness pressure toward constraint-only tasks, not just better prompts.
+
+Want me to sketch out the specific code changes to add constraint-only validation to TaskSpecLite and the TaskSchemaon pipeline?
+
+In computer science there is the topic of one-way functions (and mathematics and cryptography in general) where it is easy to run a function one way to mutate input into output, but it is difficult, or impossible, given some output, to reverse it back into input. Then there are other functions which are trivially easy to reverse (or sets of functions I suppose which are "mirrors" of each other in that way) - like plus/minus, multiply/divide, etc. Is there a spectrum here that these two "points" define, like the "one-way-ness" of a particular function which would be a measure of how difficult it is to "reverse"? If so, what is this spectrum called? And it appears to me that we're looking for a window of problem domains on this spectrum somewhere in the middle for our test creation and solving system. Please help.
+2 steps completed
+There is absolutely a spectrum here, and you are intuiting a concept that is fundamental to computational complexity theory and cryptography.
+
+The spectrum you are describing is the spectrum of invertibility (or hardness of inversion), often discussed in terms of trapdoor functions and one-way functions.
+
+Let's break down the terminology and where your problem domain sits on this spectrum.
+
+The Spectrum: "Hardness of Inversion"
+This spectrum ranges from trivial to invert to provably impossible to invert.
+
+1. Trivially Invertible (Bijective / Isomorphic)
+Definition: Given $y = f(x)$, calculating $x = f^{-1}(y)$ takes roughly the same computational effort as the forward function.
+
+Examples:
+
+$f(x) = x + 5$ (Inverse: $y - 5$)
+
+$f(x) = 2x$ (Inverse: $y / 2$)
+
+Rotating a list by $N$ positions.
+
+XORing a string with a known key.
+
+Your Context: These are "too easy" for your system if you want the verification to be cheaper than the solving. If verification is just running the inverse function, then solving is as cheap as verifying.
+
+2. Computationally Asymmetric (The "Goldilocks Zone" for you)
+Definition: Computing $f(x)$ is easy (polynomial time, often fast). Inverting it to find $x$ is harder but not impossible (e.g., higher polynomial time, or requires search).
+
+Concept: This is where P vs NP lives.
+
+Forward (Verification): Checking a solution is often $O(N)$ or $O(N \log N)$.
+
+Reverse (Solving): Finding the solution might be $O(N^2)$, $O(N^3)$, or even $NP$-hard (exponential).
+
+Examples:
+
+Sorting:
+
+Forward (Check if sorted): $O(N)$ linear scan.
+
+Reverse (Sort the list): $O(N \log N)$.
+
+Shortest Path:
+
+Forward (Verify path length): Sum the edges $O(K)$.
+
+Reverse (Find shortest path): Dijkstra/A* $O(E + V \log V)$.
+
+Sudoku:
+
+Forward (Verify board): Check rows/cols/boxes $O(1)$.
+
+Reverse (Solve board): Backtracking search (Exponential worst case).
+
+Your Context: This is your sweet spot. You want tasks where verification (the oracle) is computationally cheaper or conceptually simpler than finding the solution. This is the definition of NP problems (nondeterministic polynomial time) — problems where a solution can be verified quickly, even if finding it is hard.
+
+3. Cryptographically One-Way (Trapdoor Functions)
+Definition: Computing $f(x)$ is easy. Inverting it is infeasible (requires astronomical time) unless you have a secret "trapdoor" (key).
+
+Examples:
+
+RSA: Multiplying two large primes is easy. Factoring the product to find them is hard.
+
+Hashing (SHA-256): Hashing "password" is instant. Finding a string that hashes to a specific output is effectively impossible.
+
+Your Context: These are likely too hard for your solvers. If you ask a solver to "reverse this SHA-256 hash," it will fail 100% of the time. You don't want true cryptographic one-wayness; you want algorithmic asymmetry.
+
+4. Information-Theoretically Non-Invertible (Lossy)
+Definition: The function destroys information. Multiple inputs map to the same output (collisions). Inversion is impossible because the original input is gone.
+
+Examples:
+
+$f(x) = x \pmod{10}$ (Given 3, $x$ could be 3, 13, 23...)
+
+"Count the vowels in this string." (Given "5", you can't reconstruct the string).
+
+Your Context: These require partial constraints rather than full reconstruction. Your "distinct subarray sums" task was this type. You can't rebuild the list from the count, but you can check if a candidate list produces that count.
+
+The Terminology You Are Looking For
+The specific computer science concept you are aiming for is NP-Completeness (or generally complexity classes).
+
+P (Polynomial Time): Problems solvable (and verifiable) easily. (Spectrum point 1)
+
+NP (Nondeterministic Polynomial): Problems where a solution can be verified easily (in polynomial time), but finding it might be hard. (Spectrum point 2)
+
+One-Way Functions: A subset of NP problems (if they exist) that are hard to invert on average. (Spectrum point 3)
+
+You want to generate tasks in the "NP but not P" gap (or at least "Hard P").
+
+You want asymmetry of effort:
+Cost(Verify)
+≪
+Cost(Solve)
+Cost(Verify)≪Cost(Solve)
+
+This is often called the verification gap or asymmetry ratio.
+
+Why This Matters for "Constraint-Only" vs "Reference"
+This maps directly to your previous question:
+
+Reference-Solution Tasks usually imply the problem is in P (or close to it) because the "teacher" (the generator) had to compute the answer to create the test. If the teacher could compute it easily to make the reference, the solver can probably compute it easily too. Symmetry.
+
+Constraint-Only Tasks allow you to pose problems in NP. You (the generator) don't need to know the answer. You just need to know the rules (the verification function).
+
+You can generate a Sudoku puzzle (or just the rules of Sudoku) without knowing the solution.
+
+You can specify "Find a clique of size K" without finding one yourself.
+
+Asymmetry.
+
+The Window You Are Looking For
+You are looking for problems with High Verification Asymmetry.
+
+Too Low: "Reverse this string." (Verify: $O(N)$, Solve: $O(N)$). Boring.
+
+Just Right: "Sort this list." (Verify: $O(N)$, Solve: $O(N \log N)$). Good.
+
+Better: "Find the traveling salesman path." (Verify: $O(N)$, Solve: $O(N!)$). Excellent (if small enough).
+
+Too High: "Decrypt this AES-256 ciphertext." (Verify: Fast, Solve: Heat death of universe). Bad.
+
+Summary for Your System
+You want to target the NP Complexity Class: problems where verification is efficient (polynomial time) but solving involves search, optimization, or complex transformation.
+
+When you prompt your TaskSchemaon, you can explicitly ask for this:
+
+"Generate a task with high verification asymmetry. The computational cost to VERIFY the solution (using the oracle) should be significantly lower than the cost to FIND the solution."
+
+This pushes the system away from "do X to Y" (reference) and towards "find X such that Y" (constraint).
+
+given all of this, is there an optimal formalization of the types of problems (test) our system generates to be easily verifiable but maximally variant in difficulty of solving for an llm-based schemaon solver unit? Perhaps not only by updating our prompts but defining in our i/o schemas themselves for task and solution definitions? I'm looking for the optimal family of problems that fit all of these requirements: 1) easy to verify while variably difficult to solve, 2) syntactically easy for llms to understand (python code is fine, but the task itself must be catered to llms somewhat), 3) schema-able - that is, easy to define in schemas our strict json mode schemaons will use.
+Reviewed 20 sources
+You are asking for the optimal family of problems that sits in the "NP-like" sweet spot: easy to verify, hard to solve, expressible in Python, and definable via strict JSON schemas.
+
+The formal computer science term for the class of problems you want is NP-complete Constraint Satisfaction Problems (CSPs), specifically those definable over finite domains or structured discrete objects (graphs, lists, sets).
+
+But "CSP" is too broad. The specific sub-family that is maximally variant in difficulty while remaining easy to verify and schema-friendly is NP-Hard Graph & Combinatorial Optimization Problems on Random Structures, specifically framed as "Certifier Problems".
+
+Here is the optimal formalization for your system:
+
+The Optimal Problem Class: Bounded-Resource Certifier Problems
+Instead of generic "Python tasks," frame your tasks as Certifiers.
+
+A Certifier $C(x, y)$ is a deterministic, polynomial-time algorithm (your python_lambda oracle) that takes:
+
+$x$: The problem instance (the input).
+
+$y$: The certificate (the solution candidate).
+
+Returns True if $y$ is a valid solution for $x$, else False.
+
+This formalization perfectly matches your needs because:
+
+Asymmetry: If $C$ is efficient (polynomial), finding $y$ can be anywhere from trivial ($P$) to exponential ($NP$-Complete), depending entirely on the constraints you embed in $C$.
+
+LLM-Friendly: $x$ and $y$ are just JSON/Python data structures (lists, graphs, sets).
+
+Schema-Friendly: You only need to define the schema for $x$ and $y$.
+
+The 3 Golden Families of Certifier Problems for LLMs
+To maximize variance in difficulty (from easy to impossible) while keeping verification trivial, focus on these three families. They are "universal" in that they can represent almost any other hard problem.
+
+1. Subgraph Isomorphism & Pattern Matching (The Graph Family)
+Task: "Given a large graph $G$ (input), find a subgraph $S$ (output) that matches this specific pattern/structure."
+
+Why it's optimal:
+
+Verify: Trivial. Check if nodes in $S$ exist in $G$ and have the required edges. $O(E)$.
+
+Solve: Ranges from $P$ (find a triangle) to $NP$-Complete (find a clique of size $K$, find a Hamiltonian path).
+
+Variance: You tweak difficulty by just changing the pattern (triangle vs. clique) or the graph density.
+
+Schema: Inputs are adjacency lists/matrices. Outputs are lists of nodes.
+
+2. Subset Selection with Constraints (The Knapsack/Set Family)
+Task: "Select a subset $S$ of items from list $L$ (input) such that $\sum S = T$ (subset sum) or such that no two items conflict (independent set)."
+
+Why it's optimal:
+
+Verify: Trivial. Sum the numbers, check for conflicts. $O(N)$.
+
+Solve: $NP$-Complete. Requires combinatorial search.
+
+Variance: Tweak the constraint tightness. (Find a subset summing to 10? Easy. Find a subset summing to 10,000 using only primes? Hard).
+
+Schema: Input is List[int] or List[Object]. Output is List[int] (indices) or List[Object].
+
+3. Constraint Satisfaction on Grids/Arrays (The Sudoku/SAT Family)
+Task: "Fill in a $N \times N$ grid (or array) such that every row/column/region satisfies property $P$."
+
+Why it's optimal:
+
+Verify: Trivial. Scan rows/cols and check property $P$.
+
+Solve: Can be $P$ (simple logic) to $NP$-Complete (requires backtracking).
+
+Variance: Change the size $N$ or the property $P$ (e.g., $P=$ "sum is 15" vs $P=$ "all distinct").
+
+Schema: Input is partially filled grid (or empty dimensions). Output is filled grid.
+
+The Unified Schema for "Certifier Problems"
+Here is how you formalize this into your TaskSpecLite schema to force the system into this optimal window.
+
+Instead of generic input/output, define the problem by its Verification Class.
+
+json
+{
+  "task_type": "certifier_problem",
+  "complexity_class": "NP",
+  "domain": "enum: [graph, set, grid, sequence]",
+  
+  "input_spec": {
+    "structure": "enum: [adjacency_matrix, list_of_ints, grid_2d, string]",
+    "constraints": { "min_size": 10, "max_size": 100 }
+  },
+  
+  "certificate_spec": {
+    "structure": "enum: [list_of_indices, sub_graph, completed_grid]",
+    "description": "The object that proves the solution exists."
+  },
+  
+  "verification_logic": {
+    "type": "python_lambda",
+    "description": "A function C(input, certificate) -> bool. MUST be O(N) or O(N^2).",
+    "lambda_code": "..." 
+  }
+}
+Why This Fixes Your "Reference Solution" Bias
+When you frame the problem as "Define a Certifier" rather than "Write a Test," you force the LLM to think about properties.
+
+Wrong (Test): "Check if output equals [1, 2, 3]." (Specific value)
+
+Right (Certifier): "Check if output is a Clique of size 5." (Structural property)
+
+By constraining the domain to Graphs, Sets, and Grids, you naturally push the LLM toward problems where:
+
+The answer is a structure found within the input.
+
+There are likely multiple valid answers (or finding the unique one is hard).
+
+Verification is inherently looking for local consistency (do edges exist? do numbers sum?), not global equality to a teacher's string.
+
+Recommendation: Focus on "Combinatorial Search on Random Inputs"
+To maximize variance and robustness:
+
+Inputs: Generate them randomly (Random graphs, random lists of ints, random noisy grids). Do not let the LLM curate specific "tricky" inputs. Random inputs often contain hard instances naturally (phase transitions in SAT/Clique problems).
+
+Tasks: "Find a substructure $Y$ in random input $X$ that satisfies $C(X, Y)$."
+
+Solvers: Must write code to search for $Y$.
+
+This is the mathematically optimal sweet spot. It guarantees $P$-time verification and allows difficulty to scale infinitely by just increasing $N$ (input size) or constraint density.
+
+Ok, this all sounds good but how is our varifyer/test-generator schemaon going to know if there is a correct answer at all? Like, it's easy to verify a correct answer, but what if there are actually no right answers (like no particular subgraphs in a graph)? Do all of these domains you've mentioned fit such that the verify is confident there is a correct answer? If not, is there any way to somehow "enforce" there to be 100% a right answer? Or maybe none and either way the solvers should find one of the right answers if there are any or say there are none when there are none or something like this? Please elucidate
+2 steps completed
+This is the classic "Satisfiability vs. Validity" problem (or SAT vs UNSAT).
+
+You have correctly identified the risk:
+
+If I generate a random graph and ask "Find a clique of size 50", the answer is almost certainly "None exists."
+If the solver says "None," how do I verify that?
+Verifying "None exists" is usually much harder (often co-NP or harder) than verifying "Here is one."
+
+For your system—where you want efficient, confident verification—you generally cannot allow "No solution" as an answer, because checking if that's true is too expensive for your oracle.
+
+You need to operate in the "Planted Solution" (or "Constructed Instance") regime.
+
+The Solution: "Planting" the Answer (Constructive Generation)
+Instead of:
+
+Generate random input $X$.
+
+Ask solver to find $Y$.
+
+(Risk: $Y$ might not exist).
+
+You must use:
+
+Generate the Solution $Y$ first. (e.g., a clique of size 5).
+
+Generate the "Noise" around it to form Input $X$. (e.g., add 100 random nodes and edges, but keep the clique intact).
+
+Hide $Y$.
+
+Task: "Find a clique of size 5 in $X$."
+
+Why this solves your problem:
+
+Guaranteed Existence: You know a solution exists because you built the problem around it.
+
+Verification Remains Asymmetric:
+
+Forward (Solver): Has to find the needle in the haystack. Hard ($NP$).
+
+Reverse (Oracle): Just checks if the candidate $Y'$ is a valid clique. Easy ($P$).
+
+No "UNSAT" verification needed: You never ask "Does a solution exist?" You ask "Find the solution I know is there."
+
+How this maps to the 3 Golden Families
+This "Planting" technique works perfectly for all the optimal families I described:
+
+1. Graph (Clique / Subgraph Isomorphism)
+Naive: Generate random graph $G$. Find clique of size $K$. (Likely impossible).
+
+Planted:
+
+Create a small graph $S$ (the clique) of size $K$.
+
+Create a large random graph $N$ (noise).
+
+Merge $S$ into $N$ by adding edges between them randomly.
+
+Input: The shuffled merged graph.
+
+Task: "Find a clique of size $K$."
+
+Guarantee: 100% exists.
+
+2. Set / Knapsack (Subset Sum)
+Naive: Random list of ints. Find subset summing to $T$. (Might not exist).
+
+Planted:
+
+Pick a random set of numbers $S = {a, b, c}$.
+
+Calculate $T = a + b + c$.
+
+Generate random "distractor" numbers $D$.
+
+Input: Shuffle($S \cup D$) and Target $T$.
+
+Task: "Find subset summing to $T$."
+
+Guarantee: 100% exists.
+
+3. Grid (Sudoku / SAT)
+Naive: Randomly fill some cells. Solve. (Likely invalid/unsolvable).
+
+Planted:
+
+Generate a valid full solution grid $G_{solved}$ (easy to do constructively).
+
+Randomly delete 60% of the cells to make $G_{puzzle}$.
+
+Input: $G_{puzzle}$.
+
+Task: "Fill the missing cells."
+
+Guarantee: At least one solution exists (the one you started with).
+
+The New Role of Your "Generator" Schemaon
+Your Task Generator actually needs to be a "Problem Planter".
+
+Instead of just defining constraints, it needs to define a Generative Process that constructs an input guaranteed to have a solution.
+
+Updated TaskSpec Schema Concept:
+
+json
+{
+  "task_type": "planted_certifier",
+  
+  "generation_strategy": {
+    "step_1": "Generate secret solution Y (e.g., random list of 5 ints).",
+    "step_2": "Compute property P from Y (e.g., Target Sum = sum(Y)).",
+    "step_3": "Generate noise D (e.g., 20 random ints).",
+    "step_4": "Construct Input X = Shuffle(Y + D)."
+  },
+  
+  "public_task": {
+    "input": "X and Target Sum",
+    "description": "Find a subset of X that sums to Target Sum.",
+    "oracle": "lambda candidate, inputs: sum(candidate) == inputs['target'] and is_subset(candidate, inputs['list'])"
+  }
+}
+Does the Solver know it's planted?
+No. The solver just sees the messy Input $X$. It doesn't know which parts were the "plant" and which were the "noise." That's why it's hard to solve.
+
+Summary: The "Planted Solution" Pattern
+To answer your question: "Is there any way to enforce there to be 100% a right answer?"
+
+Yes. Do not generate problems by asking questions. Generate problems by hiding answers.
+
+Start with the answer.
+
+Mess it up / mix it in.
+
+The "Task" is to undo the mess.
+
+This guarantees solvability, keeps verification trivial ($P$), and allows arbitrary difficulty scaling (more noise = harder search). This is how cryptographic challenges, captchas, and most procedural puzzles are generated.

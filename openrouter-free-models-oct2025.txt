@@ -1,0 +1,149 @@
+
+```TNG: DeepSeek R1T2 Chimera (free)
+tngtech/deepseek-r1t2-chimera:free
+
+Chat
+Compare
+Created Jul 8, 2025
+163,840 context
+$0/M input tokens
+$0/M output tokens
+DeepSeek-TNG-R1T2-Chimera is the second-generation Chimera model from TNG Tech. It is a 671 B-parameter mixture-of-experts text-generation model assembled from DeepSeek-AI’s R1-0528, R1, and V3-0324 checkpoints with an Assembly-of-Experts merge. The tri-parent design yields strong reasoning performance while running roughly 20 % faster than the original R1 and more than 2× faster than R1-0528 under vLLM, giving a favorable cost-to-intelligence trade-off. The checkpoint supports contexts up to 60 k tokens in standard use (tested to ~130 k) and maintains consistent <think> token behaviour, making it suitable for long-context analysis, dialogue and other open-ended generation tasks.```
+
+
+```Z.AI: GLM 4.5 Air (free)
+z-ai/glm-4.5-air:free
+
+Chat
+Compare
+Created Jul 25, 2025
+131,072 context
+$0/M input tokens
+$0/M output tokens
+GLM-4.5-Air is the lightweight variant of our latest flagship model family, also purpose-built for agent-centric applications. Like GLM-4.5, it adopts the Mixture-of-Experts (MoE) architecture but with a more compact parameter size. GLM-4.5-Air also supports hybrid inference modes, offering a "thinking mode" for advanced reasoning and tool use, and a "non-thinking mode" for real-time interaction. Users can control the reasoning behaviour with the reasoning enabled boolean. Learn more in our docs```
+
+
+```Andromeda Alpha
+openrouter/andromeda-alpha
+
+Chat
+Compare
+Created Oct 21, 2025
+128,000 context
+$0/M input tokens
+$0/M output tokens
+
+Legal (#7)
+This is a small reasoning VLM trained for image understanding. It's strengths include multi-image comprehension (6+ images), especially those containing charts and text. This is a cloaked model provided to the community to gather feedback.
+
+Note: All prompts and output are logged to improve the provider’s model and its product and services. Please do not upload any personal, confidential, or otherwise sensitive information. This is a trial use only. Do not use for production or business-critical systems.```
+
+
+```
+MiniMax: MiniMax M2 (free)
+minimax/minimax-m2:free
+
+Chat
+Compare
+Created Oct 23, 2025
+204,800 context
+$0/M input tokens
+$0/M output tokens
+MiniMax-M2 is a compact, high-efficiency large language model optimized for end-to-end coding and agentic workflows. With 10 billion activated parameters (230 billion total), it delivers near-frontier intelligence across general reasoning, tool use, and multi-step task execution while maintaining low latency and deployment efficiency.
+
+The model excels in code generation, multi-file editing, compile-run-fix loops, and test-validated repair, showing strong results on SWE-Bench Verified, Multi-SWE-Bench, and Terminal-Bench. It also performs competitively in agentic evaluations such as BrowseComp and GAIA, effectively handling long-horizon planning, retrieval, and recovery from execution errors.
+
+Benchmarked by Artificial Analysis, MiniMax-M2 ranks among the top open-source models for composite intelligence, spanning mathematics, science, and instruction-following. Its small activation footprint enables fast inference, high concurrency, and improved unit economics, making it well-suited for large-scale agents, developer assistants, and reasoning-driven applications that require responsiveness and cost efficiency.```
+
+
+```Qwen: Qwen3 235B A22B (free)
+qwen/qwen3-235b-a22b:free
+
+Chat
+Compare
+Created Apr 28, 2025
+40,960 context
+$0/M input tokens
+$0/M output tokens
+Qwen3-235B-A22B is a 235B parameter mixture-of-experts (MoE) model developed by Qwen, activating 22B parameters per forward pass. It supports seamless switching between a "thinking" mode for complex reasoning, math, and code tasks, and a "non-thinking" mode for general conversational efficiency. The model demonstrates strong reasoning ability, multilingual support (100+ languages and dialects), advanced instruction-following, and agent tool-calling capabilities. It natively handles a 32K token context window and extends up to 131K tokens using YaRN-based scaling.```
+
+
+```Meituan: LongCat Flash Chat (free)
+meituan/longcat-flash-chat:free
+
+Chat
+Compare
+Created Sep 9, 2025
+131,072 context
+$0/M input tokens
+$0/M output tokens
+LongCat-Flash-Chat is a large-scale Mixture-of-Experts (MoE) model with 560B total parameters, of which 18.6B–31.3B (≈27B on average) are dynamically activated per input. It introduces a shortcut-connected MoE design to reduce communication overhead and achieve high throughput while maintaining training stability through advanced scaling strategies such as hyperparameter transfer, deterministic computation, and multi-stage optimization.
+
+This release, LongCat-Flash-Chat, is a non-thinking foundation model optimized for conversational and agentic tasks. It supports long context windows up to 128K tokens and shows competitive performance across reasoning, coding, instruction following, and domain benchmarks, with particular strengths in tool use and complex multi-step interactions.```
+
+
+```Meta: Llama 3.3 70B Instruct (free)
+meta-llama/llama-3.3-70b-instruct:free
+
+Chat
+Compare
+Created Dec 6, 2024
+131,072 context
+$0/M input tokens
+$0/M output tokens
+The Meta Llama 3.3 multilingual large language model (LLM) is a pretrained and instruction tuned generative model in 70B (text in/text out). The Llama 3.3 instruction tuned text only model is optimized for multilingual dialogue use cases and outperforms many of the available open source and closed chat models on common industry benchmarks.
+
+Supported languages: English, German, French, Italian, Portuguese, Hindi, Spanish, and Thai.```
+
+
+```OpenAI: gpt-oss-20b (free)
+openai/gpt-oss-20b:free
+
+Chat
+Compare
+Created Aug 5, 2025
+131,072 context
+$0/M input tokens
+$0/M output tokens
+gpt-oss-20b is an open-weight 21B parameter model released by OpenAI under the Apache 2.0 license. It uses a Mixture-of-Experts (MoE) architecture with 3.6B active parameters per forward pass, optimized for lower-latency inference and deployability on consumer or single-GPU hardware. The model is trained in OpenAI’s Harmony response format and supports reasoning level configuration, fine-tuning, and agentic capabilities including function calling, tool use, and structured outputs.```
+
+
+```Google: Gemma 3 27B (free)
+google/gemma-3-27b-it:free
+
+Chat
+Compare
+Created Mar 12, 2025
+131,072 context
+$0/M input tokens
+$0/M output tokens
+Gemma 3 introduces multimodality, supporting vision-language input and text outputs. It handles context windows up to 128k tokens, understands over 140 languages, and offers improved math, reasoning, and chat capabilities, including structured outputs and function calling. Gemma 3 27B is Google's latest open source model, successor to Gemma 2```
+
+
+```Tongyi DeepResearch 30B A3B (free)
+alibaba/tongyi-deepresearch-30b-a3b:free
+
+Chat
+Compare
+Created Sep 18, 2025
+131,072 context
+$0/M input tokens
+$0/M output tokens
+Tongyi DeepResearch is an agentic large language model developed by Tongyi Lab, with 30 billion total parameters activating only 3 billion per token. It's optimized for long-horizon, deep information-seeking tasks and delivers state-of-the-art performance on benchmarks like Humanity's Last Exam, BrowserComp, BrowserComp-ZH, WebWalkerQA, GAIA, xbench-DeepSearch, and FRAMES. This makes it superior for complex agentic search, reasoning, and multi-step problem-solving compared to prior models.
+
+The model includes a fully automated synthetic data pipeline for scalable pre-training, fine-tuning, and reinforcement learning. It uses large-scale continual pre-training on diverse agentic data to boost reasoning and stay fresh. It also features end-to-end on-policy RL with a customized Group Relative Policy Optimization, including token-level gradients and negative sample filtering for stable training. The model supports ReAct for core ability checks and an IterResearch-based 'Heavy' mode for max performance through test-time scaling. It's ideal for advanced research agents, tool use, and heavy inference workflows.```
+
+
+```Qwen: Qwen3 Coder 480B A35B (free)
+qwen/qwen3-coder:free
+
+Chat
+Compare
+Created Jul 23, 2025
+262,000 context
+$0/M input tokens
+$0/M output tokens
+Qwen3-Coder-480B-A35B-Instruct is a Mixture-of-Experts (MoE) code generation model developed by the Qwen team. It is optimized for agentic coding tasks such as function calling, tool use, and long-context reasoning over repositories. The model features 480 billion total parameters, with 35 billion active per forward pass (8 out of 160 experts).
+
+Pricing for the Alibaba endpoints varies by context length. Once a request is greater than 128k input tokens, the higher pricing is used.```
+

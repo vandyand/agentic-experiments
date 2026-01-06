@@ -1,0 +1,40 @@
+
+    // ---------- Start ----------
+    start: formula
+
+    // ---------- Logical structure ----------
+    // We bias toward conjunctions at the top level so that
+    // evolved constraints tend to *accumulate* requirements
+    // rather than collapsing into a single easy disjunct.
+    ?formula: and_clause
+
+    and_clause: or_clause ("and" or_clause)*
+    or_clause: unary ("or" unary)*
+
+    ?unary: "not" unary              -> not_expr
+          | atom
+          | "(" formula ")"
+
+    // ---------- Atoms ----------
+    ?atom: predicate
+
+    ?predicate: simple_pred
+             | param_pred
+
+    simple_pred: "connected"         -> connected_pred
+               | "acyclic"           -> acyclic_pred
+               | "bipartite"         -> bipartite_pred
+               | "clique_same_color" -> clique_same_color
+
+    param_pred: "clique_size" ">=" INT          -> clique_ge
+              | "independent_set_size" ">=" INT -> indep_ge
+              | "path_length" ">=" INT          -> path_ge
+              | "max_degree" "<" INT            -> maxdeg_lt
+              | "component_count" "==" INT      -> components_eq
+              | "all_nodes_weight" ">=" INT     -> all_nodes_weight_ge
+
+    // ---------- Terminals ----------
+    INT: /[0-9]+/
+
+    %import common.WS
+    %ignore WS

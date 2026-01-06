@@ -1,0 +1,154 @@
+Google: Gemini 2.0 Flash
+
+149B tokens
+
+Translation (#1)
+
+Trivia (#3)
+
+Academia (#5)
+
+Marketing (#10)
+
+Science (#10)
+Gemini Flash 2.0 offers a significantly faster time to first token (TTFT) compared to Gemini Flash 1.5, while maintaining quality on par with larger models like Gemini Pro 1.5. It introduces notable enhancements in multimodal understanding, coding capabilities, complex instruction following, and function calling. These advancements come together to deliver more seamless and robust agentic experiences.
+
+by google
+1.05M context
+$0.10/M input tokens
+$0.40/M output tokens
+$0.026/K input imgs
+$0.70/M audio tokens
+Google: Gemini 2.5 Flash Lite
+
+108B tokens
+
+Legal (#2)
+
+Marketing (#3)
+
+Finance (#5)
+
+Translation (#5)
+
+Roleplay (#6)
+
++3 categories
+Gemini 2.5 Flash-Lite is a lightweight reasoning model in the Gemini 2.5 family, optimized for ultra-low latency and cost efficiency. It offers improved throughput, faster token generation, and better performance across common benchmarks compared to earlier Flash models. By default, "thinking" (i.e. multi-pass reasoning) is disabled to prioritize speed, but developers can enable it via the Reasoning API parameter to selectively trade off cost for intelligence.
+
+by google
+1.05M context
+$0.10/M input tokens
+$0.40/M output tokens
+OpenAI: gpt-oss-120b
+
+86.9B tokens
+
+Finance (#3)
+
+Academia (#3)
+
+Health (#5)
+
+Legal (#5)
+
+Marketing (#6)
+gpt-oss-120b is an open-weight, 117B-parameter Mixture-of-Experts (MoE) language model from OpenAI designed for high-reasoning, agentic, and general-purpose production use cases. It activates 5.1B parameters per forward pass and is optimized to run on a single H100 GPU with native MXFP4 quantization. The model supports configurable reasoning depth, full chain-of-thought access, and native tool use, including function calling, browsing, and structured output generation.
+
+by openai
+131K context
+$0.04/M input tokens
+$0.40/M output tokens
+TNG: DeepSeek R1T2 Chimera (free)
+
+81.7B tokens
+DeepSeek-TNG-R1T2-Chimera is the second-generation Chimera model from TNG Tech. It is a 671 B-parameter mixture-of-experts text-generation model assembled from DeepSeek-AI’s R1-0528, R1, and V3-0324 checkpoints with an Assembly-of-Experts merge. The tri-parent design yields strong reasoning performance while running roughly 20 % faster than the original R1 and more than 2× faster than R1-0528 under vLLM, giving a favorable cost-to-intelligence trade-off. The checkpoint supports contexts up to 60 k tokens in standard use (tested to ~130 k) and maintains consistent <think> token behaviour, making it suitable for long-context analysis, dialogue and other open-ended generation tasks.
+
+by tngtech
+164K context
+$0/M input tokens
+$0/M output tokens
+Qwen: Qwen3 235B A22B Instruct 2507
+
+73.4B tokens
+
+Legal (#1)
+
+Academia (#10)
+Qwen3-235B-A22B-Instruct-2507 is a multilingual, instruction-tuned mixture-of-experts language model based on the Qwen3-235B architecture, with 22B active parameters per forward pass. It is optimized for general-purpose text generation, including instruction following, logical reasoning, math, code, and tool usage. The model supports a native 262K context length and does not implement "thinking mode" (<think> blocks).  Compared to its base variant, this version delivers significant gains in knowledge coverage, long-context reasoning, coding benchmarks, and alignment with open-ended tasks. It is particularly strong on multilingual understanding, math reasoning (e.g., AIME, HMMT), and alignment evaluations like Arena-Hard and WritingBench.
+
+by qwen
+262K context
+$0.08/M input tokens
+$0.55/M output tokens
+OpenAI: GPT-5 Nano
+
+47.7B tokens
+
+Academia (#4)
+
+Science (#9)
+GPT-5-Nano is the smallest and fastest variant in the GPT-5 system, optimized for developer tools, rapid interactions, and ultra-low latency environments. While limited in reasoning depth compared to its larger counterparts, it retains key instruction-following and safety features. It is the successor to GPT-4.1-nano and offers a lightweight option for cost-sensitive or real-time applications.
+
+by openai
+400K context
+$0.05/M input tokens
+$0.40/M output tokens
+Google: Gemini 2.5 Flash Lite Preview 09-2025
+
+43.9B tokens
+
+Marketing/Seo (#3)
+
+Legal (#3)
+
+Health (#4)
+
+Academia (#8)
+Gemini 2.5 Flash-Lite is a lightweight reasoning model in the Gemini 2.5 family, optimized for ultra-low latency and cost efficiency. It offers improved throughput, faster token generation, and better performance across common benchmarks compared to earlier Flash models. By default, "thinking" (i.e. multi-pass reasoning) is disabled to prioritize speed, but developers can enable it via the Reasoning API parameter to selectively trade off cost for intelligence.
+
+by google
+1.05M context
+$0.10/M input tokens
+$0.40/M output tokens
+Mistral: Mistral Nemo
+
+42.2B tokens
+A 12B parameter model with a 128k token context length built by Mistral in collaboration with NVIDIA.  The model is multilingual, supporting English, French, German, Spanish, Italian, Portuguese, Chinese, Japanese, Korean, Arabic, and Hindi.  It supports function calling and is released under the Apache 2.0 license.
+
+by mistralai
+131K context
+$0.02/M input tokens
+$0.04/M output tokens
+OpenAI: gpt-oss-20b
+
+33.7B tokens
+
+Marketing (#2)
+
+Legal (#8)
+gpt-oss-20b is an open-weight 21B parameter model released by OpenAI under the Apache 2.0 license. It uses a Mixture-of-Experts (MoE) architecture with 3.6B active parameters per forward pass, optimized for lower-latency inference and deployability on consumer or single-GPU hardware. The model is trained in OpenAI’s Harmony response format and supports reasoning level configuration, fine-tuning, and agentic capabilities including function calling, tool use, and structured outputs.
+
+by openai
+131K context
+$0.03/M input tokens
+$0.14/M output tokens
+Z.AI: GLM 4.5 Air (free)
+
+31.9B tokens
+GLM-4.5-Air is the lightweight variant of our latest flagship model family, also purpose-built for agent-centric applications. Like GLM-4.5, it adopts the Mixture-of-Experts (MoE) architecture but with a more compact parameter size. GLM-4.5-Air also supports hybrid inference modes, offering a "thinking mode" for advanced reasoning and tool use, and a "non-thinking mode" for real-time interaction. Users can control the reasoning behaviour with the reasoning enabled boolean. Learn more in our docs
+
+by z-ai
+131K context
+$0/M input tokens
+$0/M output tokens
+Google: Gemma 3 27B
+
+25.2B tokens
+Gemma 3 introduces multimodality, supporting vision-language input and text outputs. It handles context windows up to 128k tokens, understands over 140 languages, and offers improved math, reasoning, and chat capabilities, including structured outputs and function calling. Gemma 3 27B is Google's latest open source model, successor to Gemma 2
+
+by google
+131K context
+$0.09/M input tokens
+$0.16/M output tokens
+$0.026/K input imgs
