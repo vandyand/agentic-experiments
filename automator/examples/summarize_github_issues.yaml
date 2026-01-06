@@ -1,0 +1,62 @@
+kind: process
+version: "1"
+metadata:
+  name: github-issue-summary
+  createdAt: "2025-11-01T00:00:00Z"
+  risk: low
+  principal:
+    id: user:kingjames
+    permissions: [read:http, write:fs, execute:llm]
+  termination:
+    maxNodes: 10
+    maxRuntimeMs: 60000
+    warnAtPct: 80
+
+nodes:
+  - id: fetch_issues
+    actionRef: plugin.http.get
+    schemaVersion: v1
+    input:
+      url: https://api.github.com/repos/microsoft/vscode/issues
+      params: {state: open, per_page: 3}
+      headers:
+        Accept: application/vnd.github+json
+        User-Agent: automator
+    retry:
+      maxAttempts: 3
+      backoffMs: 1000
+    timeoutMs: 10000
+
+  - id: extract_titles
+    actionRef: plugin.transform.jq
+    schemaVersion: v1
+    input:
+      data: { $ref: "$.nodes.fetch_issues.output.body" }
+      expression: "[.[] | {number, title, created_at}]"
+    dependsOn: [fetch_issues]
+    timeoutMs: 5000
+
+  - id: summarize_with_llm
+    actionRef: plugin.llm.complete
+    schemaVersion: v1
+    input:
+      model: qwen2.5-coder:3b
+      prompt: |
+        Summarize these GitHub issues in 2 sentences:
+        { $ref: "$.nodes.extract_titles.output.result" }
+      max_tokens: 200
+      temperature: 0.3
+    dependsOn: [extract_titles]
+    timeoutMs: 60000
+    retry:
+      maxAttempts: 2
+      backoffMs: 2000
+
+  - id: write_summary
+    actionRef: plugin.files.write
+    schemaVersion: v1
+    input:
+      path: /home/kingjames/agents/automator/examples/issue_summary.txt
+      content: { $ref: "$.nodes.summarize_with_llm.output.text" }
+      overwrite: true
+    dependsOn: [summarize_with_llm]

@@ -1,0 +1,30 @@
+{
+  "kind": "process",
+  "version": "1",
+  "metadata": {
+    "name": "hello-world",
+    "createdAt": "2025-11-01T00:00:00Z",
+    "risk": "low",
+    "principal": {"id": "user:kingjames", "permissions": ["write:fs"]},
+    "termination": {"maxNodes": 5, "maxRuntimeMs": 10000, "warnAtPct": 80}
+  },
+  "nodes": [
+    {
+      "id": "make_message",
+      "actionRef": "plugin.core.echo",
+      "schemaVersion": "v1",
+      "input": {"message": "Hello from Automator!"}
+    },
+    {
+      "id": "write_file",
+      "actionRef": "plugin.files.write",
+      "schemaVersion": "v1",
+      "dependsOn": ["make_message"],
+      "input": {
+        "path": "/home/kingjames/agents/automator/examples/out.txt",
+        "content": {"$ref": "$.nodes.make_message.output.message"},
+        "overwrite": true
+      }
+    }
+  ]
+}

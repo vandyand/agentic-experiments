@@ -1,43 +1,58 @@
 kind: process
 version: '1'
 metadata:
-  name: timeout
+  name: arxiv_search
   createdAt: '2025-11-03T02:42:03Z'
   risk: low
   principal:
     id: system:planner
     permissions:
+    - read:http
     - write:fs
   termination:
     maxNodes: 5
     maxRuntimeMs: 10000
     warnAtPct: 80
 nodes:
-- id: fetch
+- id: fetch_arxiv
   actionRef: plugin.http.get
   schemaVersion: v1
   input:
     url: https://export.arxiv.org/api/query
     params:
-      search_query: all
+      search_query: all:transformer
       start: 0
-      max_results: 10
+      max_results: 12
     headers:
       Accept: application/atom+xml
-- id: produce
-  actionRef: plugin.core.echo
+      User-Agent: automator
+  timeoutMs: 15000
+- id: extract_xml
+  actionRef: plugin.transform.xml2json
   schemaVersion: v1
   dependsOn:
-  - fetch
+  - fetch_arxiv
   input:
-    message: $ref: $.nodes.fetch.output.body.title
-- id: write
+    xml:
+      $ref: $.nodes.fetch_arxiv.output.body
+- id: write_results
   actionRef: plugin.files.write
   schemaVersion: v1
   dependsOn:
-  - produce
+  - extract_xml
   input:
     path: /home/kingjames/agents/automator/examples/arxiv_results.json
     content:
-      $ref: $.nodes.produce.output.message
+      $ref: $.nodes.fetch_arxiv.output.body
+    overwrite: true
+
+- id: write_json
+  actionRef: plugin.files.write
+  schemaVersion: v1
+  dependsOn:
+  - extract_xml
+  input:
+    path: /home/kingjames/agents/automator/examples/arxiv_results_transformed.json
+    content:
+      $ref: $.nodes.extract_xml.output.json
     overwrite: true

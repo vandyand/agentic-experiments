@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <link href="http://arxiv.org/api/query?search_query%3Dall%3Atransformer%26id_list%3D%26start%3D0%26max_results%3D12" rel="self" type="application/atom+xml"/>
+  <title type="html">ArXiv Query: search_query=all:transformer&amp;id_list=&amp;start=0&amp;max_results=12</title>
+  <id>http://arxiv.org/api/Fvxik4XjIdR5QBQCvWa3ImwFzVE</id>
+  <updated>2025-11-10T00:00:00-05:00</updated>
+  <opensearch:totalResults xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/">153275</opensearch:totalResults>
+  <opensearch:startIndex xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/">0</opensearch:startIndex>
+  <opensearch:itemsPerPage xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/">12</opensearch:itemsPerPage>
+  <entry>
+    <id>http://arxiv.org/abs/gr-qc/0612006v1</id>
+    <updated>2006-12-01T03:22:29Z</updated>
+    <published>2006-12-01T03:22:29Z</published>
+    <title>The Xi-transform for conformally flat space-time</title>
+    <summary>  The Xi-transform is a new spinor transform arising naturally in Einstein's
+general relativity. Here the example of conformally flat space-time is
+discussed in detail. In particular it is shown that for this case, the
+transform coincides with two other naturally defined transforms: one a
+two-variable transform on the Lie group SU(2, C), the other a transform on the
+space of null split octaves. The key properties of the transform are developed.
+</summary>
+    <author>
+      <name>George Sparling</name>
+    </author>
+    <arxiv:comment xmlns:arxiv="http://arxiv.org/schemas/atom">51 pages</arxiv:comment>
+    <link href="http://arxiv.org/abs/gr-qc/0612006v1" rel="alternate" type="text/html"/>
+    <link title="pdf" href="http://arxiv.org/pdf/gr-qc/0612006v1" rel="related" type="application/pdf"/>
+    <arxiv:primary_category xmlns:arxiv="http://arxiv.org/schemas/atom" term="gr-qc" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="gr-qc" scheme="http://arxiv.org/schemas/atom"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1310.1984v2</id>
+    <updated>2014-03-10T01:06:01Z</updated>
+    <published>2013-10-08T01:59:21Z</published>
+    <title>Multiple basic hypergeometric transformation formulas arising from the
+  balanced duality transformation</title>
+    <summary>  Some multiple hypergeometric transformation formulas arising from the
+balanced du- ality transformation formula are discussed through the symmetry.
+Derivations of some transformation formulas with different dimensions are given
+by taking certain limits of the balanced duality transformation. By combining
+some of them, some transformation formulas for $A_n$ basic hypergeometric
+series is given. They include some generalizations of Watson, Sears and ${}_8
+W_7$ transformations.
+</summary>
+    <author>
+      <name>Yasushi Kajihara</name>
+    </author>
+    <link href="http://arxiv.org/abs/1310.1984v2" rel="alternate" type="text/html"/>
+    <link title="pdf" href="http://arxiv.org/pdf/1310.1984v2" rel="related" type="application/pdf"/>
+    <arxiv:primary_category xmlns:arxiv="http://arxiv.org/schemas/atom" term="math.CA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.QA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.RT" scheme="http://arxiv.org/schemas/atom"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1605.08683v1</id>
+    <updated>2016-05-27T15:23:27Z</updated>
+    <published>2016-05-27T15:23:27Z</published>
+    <title>The Fourier and Hilbert transforms under the Bargmann transform</title>
+    <summary>  There is a canonical unitary transformation from $L^2(\R)$ onto the Fock
+space $F^2$, called the Bargmann transform. We study the action of the Bargmann
+transform on several classical integral operators on $L^2(\R)$, including the
+fractional Fourier transform, the fractional Hilbert transform, and the wavelet
+transform.
+</summary>
+    <author>
+      <name>Xing-Tang Dong</name>
+    </author>
+    <author>
+      <name>Kehe Zhu</name>
+    </author>
+    <arxiv:comment xmlns:arxiv="http://arxiv.org/schemas/atom">16 pages</arxiv:comment>
+    <link href="http://arxiv.org/abs/1605.08683v1" rel="alternate" type="text/html"/>
+    <link title="pdf" href="http://arxiv.org/pdf/1605.08683v1" rel="related" type="application/pdf"/>
+    <arxiv:primary_category xmlns:arxiv="http://arxiv.org/schemas/atom" term="math.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.FA" scheme="http://arxiv.org/schemas/atom"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1403.2188v1</id>
+    <updated>2014-03-10T09:30:21Z</updated>
+    <published>2014-03-10T09:30:21Z</published>
+    <title>Identities for the Ln-transform, the L2n-transform and the P2n transform
+  and their applications</title>
+    <summary>  In the present paper, the authors introduce several new integral transforms
+including the Ln-transform, the L2n-transform and P2n-transform generalizations
+of the classical Laplace transform and the classical Stieltjes transform as
+respectively. It is shown that the second iterate of the L2n-transform is
+essentially the P2n-transform. Using this relationship, a few new
+Parseval-Goldstein type identities are obtained. The theorem and the lemmas
+that are proven in this article are new useful relations for evaluating
+infinite integrals of special functions. Some related illustrative examples are
+also given.
+</summary>
+    <author>
+      <name>Nese Dernek</name>
+    </author>
+    <author>
+      <name>Fatih Aylikci</name>
+    </author>
+    <link href="http://arxiv.org/abs/1403.2188v1" rel="alternate" type="text/html"/>
+    <link title="pdf" href="http://arxiv.org/pdf/1403.2188v1" rel="related" type="application/pdf"/>
+    <arxiv:primary_category xmlns:arxiv="http://arxiv.org/schemas/atom" term="math.CA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="44A10, 44A15" scheme="http://arxiv.org/schemas/atom"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2204.07780v1</id>
+    <updated>2022-04-16T11:30:26Z</updated>
+    <published>2022-04-16T11:30:26Z</published>
+    <title>Towards Lightweight Transformer via Group-wise Transformation for
+  Vision-and-Language Tasks</title>
+    <summary>  Despite the exciting performance, Transformer is criticized for its excessive
+parameters and computation cost. However, compressing Transformer remains as an
+open problem due to its internal complexity of the layer designs, i.e.,
+Multi-Head Attention (MHA) and Feed-Forward Network (FFN). To address this
+issue, we introduce Group-wise Transformation towards a universal yet
+lightweight Transformer for vision-and-language tasks, termed as
+LW-Transformer. LW-Transformer applies Group-wise Transformation to reduce both
+the parameters and computations of Transformer, while also preserving its two
+main properties, i.e., the efficient attention modeling on diverse subspaces of
+MHA, and the expanding-scaling feature transformation of FFN. We apply
+LW-Transformer to a set of Transformer-based networks, and quantitatively
+measure them on three vision-and-language tasks and six benchmark datasets.
+Experimental results show that while saving a large number of parameters and
+computations, LW-Transformer achieves very competitive performance against the
+original Transformer networks for vision-and-language tasks. To examine the
+generalization ability, we also apply our optimization strategy to a recently
+proposed image Transformer called Swin-Transformer for image classification,
+where the effectiveness can be also confirmed
+</summary>
+    <author>
+      <name>Gen Luo</name>
+    </author>
+    <author>
+      <name>Yiyi Zhou</name>
+    </author>
+    <author>
+      <name>Xiaoshuai Sun</name>
+    </author>
+    <author>
+      <name>Yan Wang</name>
+    </author>
+    <author>
+      <name>Liujuan Cao</name>
+    </author>
+    <author>
+      <name>Yongjian Wu</name>
+    </author>
+    <author>
+      <name>Feiyue Huang</name>
+    </author>
+    <author>
+      <name>Rongrong Ji</name>
+    </author>
+    <arxiv:doi xmlns:arxiv="http://arxiv.org/schemas/atom">10.1109/TIP.2021.3139234</arxiv:doi>
+    <link title="doi" href="http://dx.doi.org/10.1109/TIP.2021.3139234" rel="related"/>
+    <link href="http://arxiv.org/abs/2204.07780v1" rel="alternate" type="text/html"/>
+    <link title="pdf" href="http://arxiv.org/pdf/2204.07780v1" rel="related" type="application/pdf"/>
+    <arxiv:primary_category xmlns:arxiv="http://arxiv.org/schemas/atom" term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/quant-ph/0005134v1</id>
+    <updated>2000-05-31T20:20:48Z</updated>
+    <published>2000-05-31T20:20:48Z</published>
+    <title>Quantum Time-Frequency Transforms</title>
+    <summary>  Time-frequency transforms represent a signal as a mixture of its time domain
+representation and its frequency domain representation. We present efficient
+algorithms for the quantum Zak transform and quantum Weyl-Heisenberg transform.
+</summary>
+    <author>
+      <name>J. Mark Ettinger</name>
+    </author>
+    <link href="http://arxiv.org/abs/quant-ph/0005134v1" rel="alternate" type="text/html"/>
+    <link title="pdf" href="http://arxiv.org/pdf/quant-ph/0005134v1" rel="related" type="application/pdf"/>
+    <arxiv:primary_category xmlns:arxiv="http://arxiv.org/schemas/atom" term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1812.10425v1</id>
+    <updated>2018-12-26T17:32:49Z</updated>
+    <published>2018-12-26T17:32:49Z</published>
+    <title>The typical measure preserving transformation is not an interval
+  exchange transformation</title>
+    <summary>  We show that the typical measure preserving transformation is not isomorphic
+to any interval exchange transformation.
+</summary>
+    <author>
+      <name>Jon Chaika</name>
+    </author>
+    <author>
+      <name>Diana Davis</name>
+    </author>
+    <link href="http://arxiv.org/abs/1812.10425v1" rel="alternate" type="text/html"/>
+    <link title="pdf" href="http://arxiv.org/pdf/1812.10425v1" rel="related" type="application/pdf"/>
+    <arxiv:primary_category xmlns:arxiv="http://arxiv.org/schemas/atom" term="math.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.DS" scheme="http://arxiv.org/schemas/atom"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2402.06645v1</id>
+    <updated>2024-02-01T19:09:01Z</updated>
+    <published>2024-02-01T19:09:01Z</published>
+    <title>A mathematical survey on Fourier type integral transform and their
+  offshoots: windowed Fourier transform, wavelet transform and Stockwell
+  transform</title>
+    <summary>  This comprehensive review paper delves into the intricacies of advanced
+Fourier type integral transforms and their mathematical properties, with a
+particular focus on fractional Fourier transform (FrFT), linear canonical
+transform (LCT), quadratic phase Fourier transform (QPFT), and their associated
+offshoots: windowed Fourier transform, wavelet transform, and Stockwell
+transform. In the pursuit of a deeper understanding of these transformations,
+we explore their convolution properties, shedding light on their capacity to
+define windowed, wavelet and Stockwell transforms in the realm of Fourier,
+fractional Fourier and quadratic phase Fourier transforms. This review also
+expands its purview to the realm of uncertainty principles. Several uncertainty
+principles, like Heisenberg, logarithmic, local, R\'enyi uncertainty
+principles, etc., within the context of fractional Fourier, linear canonical,
+and quadratic phase Fourier transforms, as well as their derivative offshoots
+are presented in the paper both for the functions of complex as well as
+quatenrion valued. In particular, the counterpart of several important
+inequalities of classical Fourier transform are also presented in details for
+the quaternion case. This article also reviews that multiresolution analysis
+that has been developed in the literature so far.
+</summary>
+    <author>
+      <name>Bivek Gupta</name>
+    </author>
+    <author>
+      <name>Amit K. Verma</name>
+    </author>
+    <arxiv:comment xmlns:arxiv="http://arxiv.org/schemas/atom">89 Pages</arxiv:comment>
+    <link href="http://arxiv.org/abs/2402.06645v1" rel="alternate" type="text/html"/>
+    <link title="pdf" href="http://arxiv.org/pdf/2402.06645v1" rel="related" type="application/pdf"/>
+    <arxiv:primary_category xmlns:arxiv="http://arxiv.org/schemas/atom" term="math.CA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.FA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="42A38" scheme="http://arxiv.org/schemas/atom"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1801.10051v1</id>
+    <updated>2018-01-30T15:18:27Z</updated>
+    <published>2018-01-30T15:18:27Z</published>
+    <title>Continuity of the fractional Hankel wavelet transform on the spaces of
+  type S</title>
+    <summary>  In this article we study the fractional Hankel transform and its inverse on
+certain Gel'fand-Shilov spaces of type S. The continuous fractional wavelet
+transform is defined involving the fractional Hankel transform. The continuity
+of fractional Hankel wavelet transform is discussed on Gel'fand-Shilov spaces
+of type S. This article goes further to discuss the continuity property of
+fractional Hankel transform and fractional Hankel wavelet transform on the
+ultradifferentiable function spaces.
+</summary>
+    <author>
+      <name>Kanailal Mahato</name>
+    </author>
+    <arxiv:doi xmlns:arxiv="http://arxiv.org/schemas/atom">10.1002/mma.5486</arxiv:doi>
+    <link title="doi" href="http://dx.doi.org/10.1002/mma.5486" rel="related"/>
+    <link href="http://arxiv.org/abs/1801.10051v1" rel="alternate" type="text/html"/>
+    <link title="pdf" href="http://arxiv.org/pdf/1801.10051v1" rel="related" type="application/pdf"/>
+    <arxiv:primary_category xmlns:arxiv="http://arxiv.org/schemas/atom" term="math.FA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.FA" scheme="http://arxiv.org/schemas/atom"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1911.05023v1</id>
+    <updated>2019-11-12T17:32:12Z</updated>
+    <published>2019-11-12T17:32:12Z</published>
+    <title>The nonlocal Darboux transformation of the stationary axially symmetric
+  Schrödinger equation and generalized Moutard transformation</title>
+    <summary>  The nonlocal Darboux transformation of the stationary axially symmetric
+Schr\"odinger equation is considered. It is shown that a special case of the
+nonlocal Darboux transformation provides the generalization of the Moutard
+transformation. Formulae for the generalized Moutard transformation are
+obtained. New examples of two - dimensional potencials and exact solutions for
+the stationary axially symmetric Schr\"odinger equation are obtained as an
+application of the generalized Moutard transformation.
+</summary>
+    <author>
+      <name>Andrey Kudryavtsev</name>
+    </author>
+    <arxiv:comment xmlns:arxiv="http://arxiv.org/schemas/atom">9 pages</arxiv:comment>
+    <link href="http://arxiv.org/abs/1911.05023v1" rel="alternate" type="text/html"/>
+    <link title="pdf" href="http://arxiv.org/pdf/1911.05023v1" rel="related" type="application/pdf"/>
+    <arxiv:primary_category xmlns:arxiv="http://arxiv.org/schemas/atom" term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.MP" scheme="http://arxiv.org/schemas/atom"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2509.21581v1</id>
+    <updated>2025-09-25T20:57:41Z</updated>
+    <published>2025-09-25T20:57:41Z</published>
+    <title>Hyperbolic fractional-order Fourier transformations in scalar theory of
+  diffraction</title>
+    <summary>  We define hyperbolic fractional-order Fourier transformations by replacing
+the circular trigonometric functions in the integral expressions of
+conventional fractional-order Fourier transformations with hyperbolic
+trigonometric functions. We establish the composition laws of these hyperbolic
+transformations. We then use hyperbolic fractional-order Fourier transforms to
+mathematically represent Fresnel diffraction phenomena that cannot be described
+by conventional fractional Fourier transforms, due to their geometric
+configurations. Additionally, we apply appropriate compositions of these
+transformations to coherent optical imaging.
+</summary>
+    <author>
+      <name>Pierre Pellat-Finet</name>
+    </author>
+    <arxiv:comment xmlns:arxiv="http://arxiv.org/schemas/atom">35 pages, 2 figures</arxiv:comment>
+    <link href="http://arxiv.org/abs/2509.21581v1" rel="alternate" type="text/html"/>
+    <link title="pdf" href="http://arxiv.org/pdf/2509.21581v1" rel="related" type="application/pdf"/>
+    <arxiv:primary_category xmlns:arxiv="http://arxiv.org/schemas/atom" term="physics.optics" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.optics" scheme="http://arxiv.org/schemas/atom"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1107.3625v1</id>
+    <updated>2011-07-19T05:25:36Z</updated>
+    <published>2011-07-19T05:25:36Z</published>
+    <title>Appell Transformation and Canonical Transforms</title>
+    <summary>  The interpretation of the optical Appell transformation, as previously
+elaborated in relation to the free-space paraxial propagation under both a
+rectangular and a circular cylindrical symmetry, is reviewed. Then, the caloric
+Appell transformation, well known in the theory of heat equation, is shown to
+be amenable for a similar interpretation involving the Laplace transform rather
+than the Fourier transform, when dealing with the 1D heat equation.
+Accordingly, when considering the radial heat equation, suitably defined
+Hankel-type transforms come to be involved in the inherent Appell
+transformation. The analysis is aimed at outlining the link between the Appell
+transformation and the canonical transforms.
+</summary>
+    <author>
+      <name>Amalia Torre</name>
+    </author>
+    <arxiv:doi xmlns:arxiv="http://arxiv.org/schemas/atom">10.3842/SIGMA.2011.072</arxiv:doi>
+    <link title="doi" href="http://dx.doi.org/10.3842/SIGMA.2011.072" rel="related"/>
+    <arxiv:journal_ref xmlns:arxiv="http://arxiv.org/schemas/atom">SIGMA 7 (2011), 072, 34 pages</arxiv:journal_ref>
+    <link href="http://arxiv.org/abs/1107.3625v1" rel="alternate" type="text/html"/>
+    <link title="pdf" href="http://arxiv.org/pdf/1107.3625v1" rel="related" type="application/pdf"/>
+    <arxiv:primary_category xmlns:arxiv="http://arxiv.org/schemas/atom" term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.MP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.optics" scheme="http://arxiv.org/schemas/atom"/>
+  </entry>
+</feed>

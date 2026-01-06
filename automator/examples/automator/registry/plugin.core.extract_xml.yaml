@@ -1,0 +1,33 @@
+kind: action
+version: '1'
+metadata:
+  name: extract_xml
+  createdAt: '2025-11-03T02:42:03Z'
+  risk: low
+  principal:
+    id: system:planner
+    permissions:
+    - write:fs
+  termination:
+    maxNodes: 5
+    maxRuntimeMs: 10000
+    warnAtPct: 80
+spec:
+  schemaVersion: v1
+  input:
+    html:
+      type: string
+  output:
+    xml:
+      type: string
+  implementation:
+    kind: python
+    code: |
+      import re
+      def extract_xml(html):
+        xml = re.search(r'<\?xml version="1.0" encoding="UTF-8"\?(.*?)</feed>', html, re.DOTALL)
+        if xml:
+          return xml.group(0)
+        else:
+          raise PermanentError("Failed to extract XML from HTML")
+      return extract_xml(html)

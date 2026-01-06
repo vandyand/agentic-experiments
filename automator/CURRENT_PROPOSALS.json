@@ -1,0 +1,22 @@
+{
+  "actions": [
+    {
+      "plugin": "plugin.transform",
+      "action": "csv_to_json",
+      "version": "v1",
+      "rationale": "Convert CSV to JSON for easier data processing",
+      "testability": "high",
+      "acceptanceCriteria": "output JSON is valid and contains all data from input CSV"
+    }
+  ],
+  "workflows": [
+    {
+      "name": "csv_transform",
+      "goal": "Transform CSV data",
+      "rationale": "Enable data transformation for CSV files",
+      "testability": "high",
+      "acceptanceCriteria": "output data is transformed correctly"
+    }
+  ],
+  "theme": "CSV transforms and file utilities"
+}

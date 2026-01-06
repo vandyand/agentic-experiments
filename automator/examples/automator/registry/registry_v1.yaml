@@ -1,0 +1,5 @@
+actions:
+  - name: plugin_xml_parse_v1
+    description: Parse XML data
+    schemaVersion: v1
+    entryPoint: automator.registry.plugin_xml_parse_v1.main

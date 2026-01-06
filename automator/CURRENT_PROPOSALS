@@ -1,0 +1,30 @@
+{
+  "actions": [
+    {
+      "plugin": "plugin.files",
+      "action": "read",
+      "version": "v1",
+      "rationale": "Read CSV files",
+      "testability": "high",
+      "acceptanceCriteria": "Successfully read CSV file"
+    },
+    {
+      "plugin": "plugin.transform",
+      "action": "csv_to_json",
+      "version": "v1",
+      "rationale": "Convert CSV to JSON",
+      "testability": "high",
+      "acceptanceCriteria": "Successfully converted CSV to JSON"
+    }
+  ],
+  "workflows": [
+    {
+      "name": "csv_to_json_workflow",
+      "goal": "Convert CSV to JSON",
+      "rationale": "Convert CSV files to JSON for easier processing",
+      "testability": "high",
+      "acceptanceCriteria": "Successfully converted CSV to JSON"
+    }
+  ],
+  "theme": "CSV transforms and file utilities"
+}

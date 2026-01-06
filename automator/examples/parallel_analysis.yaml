@@ -1,0 +1,64 @@
+kind: process
+version: "1"
+metadata:
+  name: parallel-analysis
+  createdAt: "2025-11-01T00:00:00Z"
+  risk: low
+  principal:
+    id: user:kingjames
+    permissions: [read:http, execute:llm]
+  termination:
+    maxNodes: 10
+    maxRuntimeMs: 120000
+    warnAtPct: 80
+
+nodes:
+  - id: fetch_data
+    actionRef: plugin.http.get
+    schemaVersion: v1
+    input:
+      url: https://api.github.com/repos/microsoft/vscode/issues
+      params: {state: open, per_page: 1}
+      headers:
+        Accept: application/vnd.github+json
+        User-Agent: automator
+    timeoutMs: 10000
+
+  - id: analyze_sentiment
+    actionRef: plugin.llm.complete
+    schemaVersion: v1
+    input:
+      model: gemma3:1b
+      prompt: |
+        Sentiment (positive/neutral/negative) of this text:
+        { $ref: "$.nodes.fetch_data.output.body[0].title" }
+      temperature: 0.2
+      max_tokens: 50
+    dependsOn: [fetch_data]
+    timeoutMs: 20000
+
+  - id: extract_entities
+    actionRef: plugin.llm.complete
+    schemaVersion: v1
+    input:
+      model: qwen2.5-coder:3b
+      prompt: |
+        Extract named entities (comma separated) from:
+        { $ref: "$.nodes.fetch_data.output.body[0].title" }
+      temperature: 0.2
+      max_tokens: 60
+    dependsOn: [fetch_data]
+    timeoutMs: 20000
+
+  - id: categorize
+    actionRef: plugin.llm.complete
+    schemaVersion: v1
+    input:
+      model: llama3.2:latest
+      prompt: |
+        Category for this issue title (bug/feature/docs/other):
+        { $ref: "$.nodes.fetch_data.output.body[0].title" }
+      temperature: 0.2
+      max_tokens: 40
+    dependsOn: [fetch_data]
+    timeoutMs: 20000

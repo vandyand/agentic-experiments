@@ -1,0 +1,75 @@
+kind: process
+version: '1'
+metadata:
+  name: arxiv_csai_single_writeup
+  createdAt: '2025-12-08T00:00:00Z'
+  risk: low
+  principal:
+    id: system:planner
+    permissions:
+    - read:http
+    - write:fs
+    - execute:llm
+  termination:
+    maxNodes: 3
+    maxRuntimeMs: 30000
+    warnAtPct: 80
+
+nodes:
+- id: fetch_csai_recent
+  actionRef: plugin.http.get
+  schemaVersion: v1
+  input:
+    url: https://export.arxiv.org/api/query
+    params:
+      search_query: cat:cs.AI
+      start: 0
+      max_results: 10
+      sortBy: submittedDate
+      sortOrder: descending
+    headers:
+      Accept: application/atom+xml
+      User-Agent: automator
+  timeoutMs: 20000
+
+- id: generate_writeup
+  actionRef: plugin.llm.complete
+  schemaVersion: v1
+  dependsOn:
+  - fetch_csai_recent
+  input:
+    model: llama3.2:latest
+    temperature: 0.5
+    max_tokens: 900
+    prompt: |
+      You are an expert AI educator.
+
+      Below is the raw Atom XML feed for recent cs.AI arXiv papers. It contains titles, authors, and abstracts.
+
+      --- BEGIN ARXIV FEED TEXT ---
+      { $ref: "$.nodes.fetch_csai_recent.output.body" }
+      --- END ARXIV FEED TEXT ---
+
+      Your task:
+      1. Select ONE paper from this feed that seems interesting and reasonably self-contained.
+      2. Write a short, clear, descriptive, educational explanation of that paper for an informed but non-expert reader (e.g., senior engineer / ML practitioner).
+      3. Structure your answer with:
+         - Title of the chosen paper
+         - One-sentence high-level idea
+         - 2–4 short paragraphs explaining:
+           - the problem being solved
+           - the core method/approach (in intuitive terms)
+           - why it matters and key takeaways.
+
+      Do not output JSON. Respond in Markdown prose only.
+
+- id: write_writeup
+  actionRef: plugin.files.write
+  schemaVersion: v1
+  dependsOn:
+  - generate_writeup
+  input:
+    path: /home/kingjames/agents/automator/examples/arxiv_csai_single_writeup.md
+    content:
+      $ref: $.nodes.generate_writeup.output.text
+    overwrite: true

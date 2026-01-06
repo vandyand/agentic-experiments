@@ -1,0 +1,22 @@
+{
+  "actions": [
+    {
+      "plugin": "plugin.new",
+      "action": "new_action",
+      "version": "v1",
+      "rationale": "New action to fill coverage gap",
+      "testability": "high",
+      "acceptanceCriteria": "New action is successfully executed"
+    }
+  ],
+  "workflows": [
+    {
+      "name": "new_workflow",
+      "goal": "New workflow to achieve a specific goal",
+      "rationale": "New workflow to fill coverage gap",
+      "testability": "high",
+      "acceptanceCriteria": "New workflow is successfully executed"
+    }
+  ],
+  "theme": "New theme"
+}

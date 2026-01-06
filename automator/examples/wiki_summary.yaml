@@ -1,0 +1,128 @@
+kind: process
+version: "1"
+metadata:
+  name: wikipedia-summary
+  createdAt: "2025-11-02T00:00:00Z"
+  risk: low
+  principal:
+    id: user:kingjames
+    permissions: [read:http, write:fs, execute:llm]
+  termination:
+    maxNodes: 15
+    maxRuntimeMs: 120000
+    warnAtPct: 80
+
+nodes:
+  - id: set_query
+    actionRef: plugin.core.echo
+    schemaVersion: v1
+    input:
+      message: "generative AI"  # <-- change this to your search query
+
+  - id: search_wiki
+    actionRef: plugin.http.get
+    schemaVersion: v1
+    dependsOn: [set_query]
+    input:
+      url: https://en.wikipedia.org/w/api.php
+      params:
+        action: query
+        list: search
+        srsearch: { $ref: "$.nodes.set_query.output.message" }
+        srlimit: 5
+        format: json
+      headers:
+        User-Agent: automator
+    retry:
+      maxAttempts: 3
+      backoffMs: 1000
+    timeoutMs: 15000
+
+  - id: extract_titles
+    actionRef: plugin.transform.jq
+    schemaVersion: v1
+    dependsOn: [search_wiki]
+    input:
+      data: { $ref: "$.nodes.search_wiki.output.body.query.search" }
+      expression: ".[0:3] | map(.title)"
+    timeoutMs: 5000
+
+  - id: encode_titles
+    actionRef: plugin.transform.jq
+    schemaVersion: v1
+    dependsOn: [extract_titles]
+    input:
+      data: { $ref: "$.nodes.extract_titles.output.result" }
+      expression: "map(gsub(\" \"; \"_\"))"
+    timeoutMs: 3000
+
+  - id: fetch_page_1
+    actionRef: plugin.http.get
+    schemaVersion: v1
+    dependsOn: [encode_titles]
+    input:
+      url: https://en.wikipedia.org/w/api.php
+      params:
+        action: query
+        prop: extracts
+        explaintext: 1
+        exintro: 1
+        titles: { $ref: "$.nodes.extract_titles.output.result[0]" }
+        format: json
+      headers:
+        User-Agent: automator
+    timeoutMs: 15000
+
+  # Optionally add more fetch_page_* nodes for additional articles
+
+  - id: extract_content
+    actionRef: plugin.transform.jq
+    schemaVersion: v1
+    dependsOn: [fetch_page_1]
+    input:
+      data: { $ref: "$.nodes.fetch_page_1.output.body" }
+      expression: ".query.pages | to_entries | map(.value.extract) | .[0]"
+    timeoutMs: 5000
+
+  - id: truncate_content
+    actionRef: plugin.transform.jq
+    schemaVersion: v1
+    dependsOn: [extract_content]
+    input:
+      data: { $ref: "$.nodes.extract_content.output.result" }
+      expression: ".[0:2000]"
+    timeoutMs: 2000
+
+  - id: summarize
+    actionRef: plugin.llm.complete
+    schemaVersion: v1
+    dependsOn: [truncate_content]
+    input:
+      model: qwen2.5-coder:3b
+      prompt: |
+        Create a concise Markdown summary from the Wikipedia article content below.
+
+        Query: { $ref: "$.nodes.set_query.output.message" }
+
+        Article 1:
+        { $ref: "$.nodes.truncate_content.output.result" }
+
+        Requirements:
+        - Use headings and bullet points
+        - Cite the article title at the top
+        - Keep under ~500 words
+      max_tokens: 400
+      temperature: 0.2
+    timeoutMs: 120000
+    retry:
+      maxAttempts: 2
+      backoffMs: 2000
+
+  - id: write_summary
+    actionRef: plugin.files.write
+    schemaVersion: v1
+    dependsOn: [summarize]
+    input:
+      path: /home/kingjames/agents/automator/examples/wiki_summary.md
+      content: { $ref: "$.nodes.summarize.output.text" }
+      overwrite: true

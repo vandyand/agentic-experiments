@@ -1,0 +1,31 @@
+kind: process
+version: '1'
+metadata:
+  name: the-current-manual-process-for-generatin
+  createdAt: '2025-11-02T18:59:28Z'
+  risk: low
+  principal:
+    id: system:planner
+    permissions:
+    - write:fs
+  termination:
+    maxNodes: 5
+    maxRuntimeMs: 10000
+    warnAtPct: 80
+nodes:
+- id: produce
+  actionRef: plugin.core.echo
+  schemaVersion: v1
+  input:
+    message: The current manual process for generating reports is time-consuming and
+      prone to errors. This increases operational overhead and reduces productivity.
+- id: write
+  actionRef: plugin.files.write
+  schemaVersion: v1
+  dependsOn:
+  - produce
+  input:
+    path: /home/kingjames/agents/automator/examples/planner_output_interactive.txt
+    content:
+      $ref: $.nodes.produce.output.message
+    overwrite: true

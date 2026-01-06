@@ -1,0 +1,22 @@
+kind: action
+version: v1
+metadata:
+  name: xml.parse
+  createdAt: '2025-11-04T02:07:24Z'
+  risk: low
+  principal:
+    id: system:planner
+    permissions:
+    - write:fs
+  termination:
+    maxNodes: 5
+    maxRuntimeMs: 10000
+    warnAtPct: 80
+input:
+  xml:
+    type: string
+    required: true
+output:
+  title:
+    type: string
+    required: true

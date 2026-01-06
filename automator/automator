@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+import sys
+import subprocess
+import os
+
+AUTOMATOR_ROOT = os.path.dirname(__file__)
+
+
+def main() -> None:
+    if len(sys.argv) < 2:
+        print("Usage: automator <command> [args]")
+        print("Commands: validate, run, dry-run, analyze, plan")
+        sys.exit(1)
+
+    cmd = sys.argv[1]
+    rest = sys.argv[2:]
+
+    def run(cmd_list):
+        return subprocess.call(cmd_list)
+
+    if cmd == "validate":
+        sys.exit(run([sys.executable, os.path.join(AUTOMATOR_ROOT, "tools", "validator.py")] + rest))
+    elif cmd == "run":
+        sys.exit(run([sys.executable, os.path.join(AUTOMATOR_ROOT, "runner.py")] + rest))
+    elif cmd in ("dry-run", "validate-only"):
+        sys.exit(run([sys.executable, os.path.join(AUTOMATOR_ROOT, "runner.py"), "--dry-run"] + rest))
+    elif cmd == "analyze":
+        sys.exit(run([os.path.join(AUTOMATOR_ROOT, "tools", "analyze.py")] + rest))
+    elif cmd == "plan":
+        sys.exit(run([sys.executable, os.path.join(AUTOMATOR_ROOT, "planner.py")] + rest))
+    elif cmd == "refine":
+        # Default to safer patch-only refine; keep legacy as 'refine-aider'
+        sys.exit(run([sys.executable, os.path.join(AUTOMATOR_ROOT, "tools", "refine_patch.py")] + rest))
+    elif cmd == "refine-patch":
+        sys.exit(run([sys.executable, os.path.join(AUTOMATOR_ROOT, "tools", "refine_patch.py")] + rest))
+    elif cmd == "refine-aider":
+        sys.exit(run([sys.executable, os.path.join(AUTOMATOR_ROOT, "tools", "aider_refine.py")] + rest))
+    elif cmd == "check":
+        sys.exit(run([sys.executable, os.path.join(AUTOMATOR_ROOT, "tools", "check.py")] + rest))
+    elif cmd == "selftest":
+        sys.exit(run([sys.executable, os.path.join(AUTOMATOR_ROOT, "tools", "selftest.py")] + rest))
+    elif cmd == "test-examples":
+        sys.exit(run([sys.executable, os.path.join(AUTOMATOR_ROOT, "tools", "test_examples.py")] + rest))
+    elif cmd == "test-golden":
+        sys.exit(run([sys.executable, os.path.join(AUTOMATOR_ROOT, "tools", "test_golden.py")] + rest))
+    elif cmd == "property-tests":
+        sys.exit(run([sys.executable, os.path.join(AUTOMATOR_ROOT, "tools", "property_tests.py")] + rest))
+    elif cmd == "test-generate":
+        sys.exit(run([sys.executable, os.path.join(AUTOMATOR_ROOT, "tools", "generate_action_tests.py")] + rest))
+    elif cmd == "ci-gate":
+        sys.exit(run([sys.executable, os.path.join(AUTOMATOR_ROOT, "tools", "ci_gate.py")] + rest))
+    elif cmd == "new-action":
+        sys.exit(run([sys.executable, os.path.join(AUTOMATOR_ROOT, "tools", "new_action.py")] + rest))
+    elif cmd == "backlog-actions":
+        sys.exit(run([sys.executable, os.path.join(AUTOMATOR_ROOT, "tools", "backlog_actions.py")] + rest))
+    elif cmd == "schema-agent":
+        sys.exit(run([sys.executable, os.path.join(AUTOMATOR_ROOT, "tools", "schema_agent.py")] + rest))
+    elif cmd == "implement-action":
+        sys.exit(run([sys.executable, os.path.join(AUTOMATOR_ROOT, "tools", "implement_action_with_aider.py")] + rest))
+    elif cmd == "auto-synth-action":
+        sys.exit(run([sys.executable, os.path.join(AUTOMATOR_ROOT, "tools", "auto_synth_action.py")] + rest))
+    elif cmd == "implement-action-cursor":
+        sys.exit(run([sys.executable, os.path.join(AUTOMATOR_ROOT, "tools", "implement_action_with_cursor.py")] + rest))
+    elif cmd == "roadmapper":
+        sys.exit(run([sys.executable, os.path.join(AUTOMATOR_ROOT, "tools", "roadmapper.py")] + rest))
+    elif cmd == "workflow-synthesizer":
+        sys.exit(run([sys.executable, os.path.join(AUTOMATOR_ROOT, "tools", "workflow_synthesizer.py")] + rest))
+    elif cmd == "recommender":
+        sys.exit(run([sys.executable, os.path.join(AUTOMATOR_ROOT, "tools", "recommender.py")] + rest))
+    elif cmd == "reviewer":
+        sys.exit(run([sys.executable, os.path.join(AUTOMATOR_ROOT, "tools", "reviewer_agent.py")] + rest))
+    elif cmd == "auto-expand":
+        sys.exit(run([sys.executable, os.path.join(AUTOMATOR_ROOT, "tools", "auto_expand.py")] + rest))
+    elif cmd == "judge-ranker":
+        sys.exit(run([sys.executable, os.path.join(AUTOMATOR_ROOT, "tools", "judge_ranker.py")] + rest))
+    elif cmd == "similarity-agent":
+        sys.exit(run([sys.executable, os.path.join(AUTOMATOR_ROOT, "tools", "similarity_agent.py")] + rest))
+    elif cmd == "json-reliability-test":
+        sys.exit(run([sys.executable, os.path.join(AUTOMATOR_ROOT, "tools", "json_reliability_test.py")] + rest))
+    elif cmd == "schema-reliability-test":
+        sys.exit(run([sys.executable, os.path.join(AUTOMATOR_ROOT, "tools", "schema_reliability_test.py")] + rest))
+    elif cmd == "dsl-compile":
+        sys.exit(run([sys.executable, os.path.join(AUTOMATOR_ROOT, "tools", "dsl_compiler.py")] + rest))
+    elif cmd == "dsl-nversion":
+        sys.exit(run([sys.executable, os.path.join(AUTOMATOR_ROOT, "tools", "dsl_nversion.py")] + rest))
+    elif cmd == "metrics-report":
+        sys.exit(run([sys.executable, os.path.join(AUTOMATOR_ROOT, "tools", "metrics_report.py")] + rest))
+    elif cmd == "quarantine":
+        sys.exit(run([sys.executable, os.path.join(AUTOMATOR_ROOT, "tools", "quarantine.py")] + rest))
+    elif cmd == "sync-registry":
+        sys.exit(run([sys.executable, os.path.join(AUTOMATOR_ROOT, "tools", "sync_registry.py")] + rest))
+    elif cmd == "promote":
+        sys.exit(run([sys.executable, os.path.join(AUTOMATOR_ROOT, "tools", "promote.py")] + rest))
+    elif cmd == "sandbox":
+        sys.exit(run([sys.executable, os.path.join(AUTOMATOR_ROOT, "tools", "sandbox.py")] + rest))
+    elif cmd == "normalize-ir":
+        sys.exit(run([sys.executable, os.path.join(AUTOMATOR_ROOT, "tools", "normalize_ir.py")] + rest))
+    else:
+        print(f"Unknown command: {cmd}")
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

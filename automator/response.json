@@ -1,0 +1,19 @@
+{
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "action": {"type": "string"},
+      "synthYaml": {"type": "string"}
+    },
+    "required": ["action", "synthYaml"],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "error": {"type": "string"}
+    },
+    "required": ["error"],
+    "additionalProperties": false
+  }
+}

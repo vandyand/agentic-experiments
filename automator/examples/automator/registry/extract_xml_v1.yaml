@@ -1,0 +1,19 @@
+kind: action
+version: v1
+metadata:
+  name: extract_xml
+  createdAt: '2025-11-03T02:42:03Z'
+  risk: low
+  principal:
+    id: system:planner
+    permissions:
+    - write:fs
+  termination:
+    maxNodes: 5
+    maxRuntimeMs: 10000
+    warnAtPct: 80
+input:
+  html: string
+  xpath: string
+output:
+  result: string

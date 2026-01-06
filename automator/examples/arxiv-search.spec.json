@@ -1,0 +1,21 @@
+{
+  "goalId": "arxiv_search",
+  "goalDescription": "Search arXiv and write JSON results",
+  "requiredActions": [
+    "plugin.http.get",
+    "plugin.transform.xml2json",
+    "plugin.files.write"
+  ],
+  "expectedArtifacts": [
+    { "path": "/home/kingjames/agents/automator/examples/arxiv_results.json", "minSizeBytes": 1000 },
+    { "path": "/home/kingjames/agents/automator/examples/arxiv_results_transformed.json", "minSizeBytes": 500 }
+  ],
+  "jsonInvariants": [
+    {
+      "path": "/home/kingjames/agents/automator/examples/arxiv_results_transformed.json",
+      "jsonpath": "$.results[*]",
+      "op": "count_gte",
+      "value": 5
+    }
+  ]
+}

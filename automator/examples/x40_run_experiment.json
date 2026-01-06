@@ -1,0 +1,25 @@
+{
+  "kind": "process",
+  "version": "1",
+  "metadata": {
+    "name": "x40_run_experiment_demo",
+    "createdAt": "2025-11-22T00:00:00Z",
+    "risk": "low",
+    "termination": {
+      "maxNodes": 5,
+      "maxRuntimeMs": 600000,
+      "warnAtPct": 90
+    }
+  },
+  "nodes": [
+    {
+      "id": "run_etl01",
+      "actionRef": "plugin.x40.run_experiment",
+      "schemaVersion": "v1",
+      "input": {
+        "expDir": "x40_experiments/ETL01_etl_simple_pipeline",
+        "port": 2630
+      }
+    }
+  ]
+}

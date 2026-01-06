@@ -1,0 +1,10 @@
+kind: action
+version: v1
+metadata:
+  name: extract_regex
+  description: Extracts data from text using a regular expression
+input:
+  text: string
+  pattern: string
+output:
+  match: string
